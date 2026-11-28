@@ -7,14 +7,39 @@ export const HERO = {
   bridge: ' INTO ',
   end: 'PATTERNS',
   tail: '.',
-  sub: "Game Data Analyst. Roblox player since 2006. I built Pulse, live analytics for the whole Roblox market, and I turn messy operational data into decisions leadership acts on, in English and Spanish.",
+  sub: "Co-founder and game analyst at Firebit Studios, a Roblox studio with 7 live games and an 18,000+ member community. I built Roblox Pulse, live analytics for the whole Roblox market, and by day I turn messy operational data into decisions leadership acts on, in English and Spanish.",
 };
 
 export const STATS = [
+  { k: '7',     v: 'Live Games at Firebit' },
+  { k: '18k+',  v: 'Firebit Community' },
   { k: '8.5k+', v: 'Roblox Games Tracked' },
   { k: '3+',    v: 'Years Analytics' },
-  { k: '+40%',  v: 'Over Target, Contract' },
-  { k: '450k+', v: 'Records Consolidated' },
+];
+
+// What I do now, one card per role, shown first on the home page.
+export const ROLES = [
+  {
+    icon: '🎮',
+    org: 'Firebit Studios',
+    role: 'Co-founder, Game Analytics & Operations · since 2020',
+    body: 'I run analytics for our 7 live Roblox games: each game\'s own data through Roblox\'s Open Cloud API, retention triage, ad campaign reviews, and the studio\'s first A/B test, designed on Roblox Experiments.',
+    link: { label: 'SEE THE CASE STUDY', tab: 0, anchor: 'flagships' },
+  },
+  {
+    icon: '📈',
+    org: 'Roblox Pulse',
+    role: 'Built and run solo · 2026',
+    body: 'Live analytics for the whole Roblox market: 8,500+ games read around the clock, launch benchmarks, update impact, game pass pricing and a revenue model, with a free API.',
+    link: { label: 'OPEN PULSE ↗', href: 'https://pulse.shipfox.me' },
+  },
+  {
+    icon: '📊',
+    org: 'Liberty Communications of Puerto Rico',
+    role: 'Fiber Documentation Specialist, Reporting & Business Analysis',
+    body: 'Reporting, cost models and automation for a Puerto Rico telco: the make-vs-buy study that moved field work in-house, and the aging report that found 25% of completions missing.',
+    link: { label: 'SEE THE EXPERIENCE', tab: 1 },
+  },
 ];
 
 export const HOW = [

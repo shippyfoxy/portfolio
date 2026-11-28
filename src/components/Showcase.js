@@ -11,6 +11,7 @@ const fmt = (v) => v.toLocaleString('en-GB');
 
 export const SHOWCASE_CSS = `
 .fs{display:flex;flex-direction:column;gap:24px;margin-bottom:56px;}
+.fsc,#king-legacy{scroll-margin-top:24px;}
 .fsc{background:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);border-radius:20px;display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden;}
 @media(max-width:820px){.fsc{grid-template-columns:1fr;}}
 .fsc-t{padding:22px 24px;color:var(--ink);}
@@ -86,7 +87,7 @@ export function Flagships() {
   return (
     <div className='fs'>
       {flagships.map((f) => (
-        <article key={f.id} className='fsc'>
+        <article key={f.id} id={f.id} className='fsc'>
           <div className='fsc-t'>
             <span className='fsc-tag'>{f.tag}</span>
             <h3>{f.title}</h3>
@@ -123,7 +124,7 @@ export function DataLab() {
   const peak = Math.max(...kingLegacy.map((d) => d.players));
   return (
     <div className='lab'>
-      <div className='chart-card wide'>
+      <div className='chart-card wide' id='king-legacy'>
         <div className='chart-title'>AN UPDATE THAT 7X&apos;D A GAME</div>
         <div className='chart-sub'>King Legacy, daily average players, 1 Oct to 27 Nov 2026. Update 11 Part 1 and a Halloween event shipped on 6 Nov; weekends spike on top.</div>
         <ResponsiveContainer width='100%' height={230}>

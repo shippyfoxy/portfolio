@@ -2,6 +2,14 @@
 // ratios from the Nov 2026 source pack (no internal dollar figures); Roblox
 // figures were read from pulse.shipfox.me on 28 Nov 2026.
 
+// Four findings a recruiter can read in ten seconds; each links to its full case study.
+export const HEADLINES = [
+  { k: '93%', t: 'of players in our ad spike were brand new', b: 'D1 retention was 2 to 3%, so the fix was the first session, not more ads.', to: 'defend-rv' },
+  { k: '20x', t: 'labour cost per node for contractors', b: 'and 3x slower than in-house crews. Leadership moved field work in-house.', to: 'make-vs-buy' },
+  { k: '25%', t: 'of completions missing from the Director\'s report', b: 'Fixed: correlation with the live system went from 0.14 to 0.86.', to: 'aging' },
+  { k: '7x', t: 'King Legacy\'s players after Update 11', b: 'Spotted in live Roblox market data from Pulse, my own analytics site.', to: 'king-legacy' },
+];
+
 export const PROOF = 'Built Pulse: 8,500+ Roblox games tracked around the clock, with a free API.';
 
 export const flagships = [

@@ -6,9 +6,9 @@ import {
 import Head from 'next/head';
 import Link from 'next/link';
 import socials from '../constants/socials';
-import { HERO, STATS, HOW, skills, projects, findings, experience, badges, education, CONTACT } from '../data/profile';
+import { HERO, STATS, ROLES, HOW, skills, projects, findings, experience, badges, education, CONTACT } from '../data/profile';
 import { Flagships, DataLab, SqlShowcase, SHOWCASE_CSS } from './Showcase';
-import { PROOF } from '../data/showcase';
+import { PROOF, HEADLINES } from '../data/showcase';
 
 // ─── RAW DATA (anonymized cohort retention demo) ─────────────────────────────
 const RAW = [
@@ -247,7 +247,27 @@ body{
 .chart-sub{font-size:.8125rem;color:rgba(26,20,16,.6);font-weight:500;margin-top:3px;margin-bottom:14px;line-height:1.45;}
 
 /* TOAST */
-.toast{position:fixed;bottom:26px;right:26px;z-index:9999;background:var(--gold);color:var(--ink);padding:14px 22px;border:3px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);font-family:'Bangers',sans-serif;letter-spacing:.08em;font-size:1rem;border-radius:12px;}
+.fab{position:fixed;bottom:22px;right:22px;left:auto;width:max-content;z-index:900;background:#FFD600;color:#000;border:3px solid var(--ink);box-shadow:5px 5px 0 0 var(--ink);border-radius:9999px;padding:11px 18px;font-family:'Bangers',sans-serif;letter-spacing:.08em;font-size:1rem;text-decoration:none;white-space:nowrap;transition:transform .12s ease, box-shadow .12s ease;}
+.fab:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 0 var(--ink);}
+.fab:focus-visible{outline:3px solid var(--cream);outline-offset:3px;}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-bottom:56px;}
+.hlc{background:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;}
+.hlc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 0 var(--ink);}
+.hlc:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+.hlk{font-family:'Bangers',sans-serif;font-size:3rem;line-height:.95;color:var(--primary);}
+.hlt{font-weight:800;font-size:1rem;line-height:1.3;}
+.hlb{font-size:.88rem;line-height:1.5;color:rgba(26,20,16,.75);font-weight:500;}
+.hlc .pc-cta{margin-top:auto;padding-top:8px;}
+.band{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--gold);border:3px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);border-radius:20px;padding:18px 22px;margin:-24px 0 56px;}
+.band span{font-family:'Bangers',sans-serif;font-size:1.5rem;letter-spacing:.02em;color:var(--ink);flex:1 1 260px;}
+.band .btn{font-size:1rem;padding:10px 16px;}
+@media(max-width:640px){body{padding-bottom:76px;}}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:56px;}
+.rc{display:flex;flex-direction:column;}
+.rc-role{color:var(--primary);font-weight:800;font-size:.85rem;margin-top:4px;line-height:1.35;}
+.rc .pc-cta{margin-top:auto;padding-top:14px;}
+.rc-btn{background:none;border:0;cursor:pointer;text-align:left;padding:14px 0 0;}
+.toast{position:fixed;bottom:86px;right:26px;z-index:9999;background:var(--gold);color:var(--ink);padding:14px 22px;border:3px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);font-family:'Bangers',sans-serif;letter-spacing:.08em;font-size:1rem;border-radius:12px;}
 `;
 
 const TABS = ['🏠 Home','💼 Experience','📊 Projects','🏅 Credentials'];
@@ -353,6 +373,10 @@ export default function Landing() {
   const [modal,setModal] = useState(false);
 
   const show = msg => { setToast(msg); setTimeout(()=>setToast(null),2400); };
+  // Switch tab, then bring the target (or the tab bar) into view once it has rendered.
+  const go = (t, id) => { setTab(t); setTimeout(()=>document.getElementById(id || 'tabs')?.scrollIntoView(), 0); };
+  // For visitors with no email app, mailto links do nothing, so offer a copy.
+  const copyEmail = () => { show(`EMAIL: ${CONTACT.email}`); navigator.clipboard?.writeText(CONTACT.email).then(()=>show(`COPIED: ${CONTACT.email}`), ()=>{}); };
 
   return (
     <>
@@ -372,9 +396,9 @@ export default function Landing() {
             <p className='hsub'>{HERO.sub}</p>
             <p className='hproof'>{PROOF}</p>
             <div className='hctas'>
-              <button className='btn' style={{background:'#FFD600',color:'#000',fontSize:'1rem',WebkitFontSmoothing:'antialiased',MozOsxFontSmoothing:'grayscale'}} onClick={()=>setTab(2)}>VIEW PROJECTS →</button>
+              <a className='btn' style={{background:'#FFD600',color:'#000',fontSize:'1rem'}} href={`mailto:${CONTACT.email}`}>✉ CONTACT ME</a>
               <a className='btn btn-ink' style={{fontSize:'1rem'}} href='https://pulse.shipfox.me' target='_blank' rel='noopener noreferrer'>VIEW PULSE ↗</a>
-              <button className='btn btn-cream' style={{fontSize:'1rem',WebkitFontSmoothing:'antialiased',MozOsxFontSmoothing:'grayscale'}} onClick={()=>setModal(true)}>SEE DATA DEMO</button>
+              <button className='btn btn-cream' style={{fontSize:'1rem',WebkitFontSmoothing:'antialiased',MozOsxFontSmoothing:'grayscale'}} onClick={()=>setTab(2)}>VIEW PROJECTS →</button>
             </div>
           </div>
 
@@ -382,8 +406,8 @@ export default function Landing() {
             <div className='avcard'>
               <span className='avface'>🦊</span>
               <div className='avtag'>
-                <span className='ti'>ROBLOX</span>
-                <span className='tp'>DATA ANALYST</span>
+                <span className='ti'>FIREBIT</span>
+                <span className='tp'>CO-FOUNDER</span>
               </div>
             </div>
           </div>
@@ -403,7 +427,7 @@ export default function Landing() {
       </section>
 
       {/* TABS */}
-      <nav className='nav'>
+      <nav className='nav' id='tabs'>
         {TABS.map((t,i) => (
           <button key={t} className={`nb${tab===i?' on':''}`} onClick={()=>setTab(i)}>{t}</button>
         ))}
@@ -413,22 +437,49 @@ export default function Landing() {
 
         {tab===0 && <>
           <div className='sh'>
-            <h2>HOW I <span className='accent'>WORK</span></h2>
+            <h2>HEADLINE <span className='accent'>FINDINGS</span></h2>
+            <p>The short version. Click any card for the full case study and its data.</p>
           </div>
-          <div className='sg' style={{marginBottom:48}}>
-            {HOW.map(h => (
-              <div key={h.k} className='sc'>
-                <div className='sc-icon' style={{fontFamily:'Bangers,sans-serif'}}>{h.k}</div>
-                <h3>{h.t}</h3>
-                <p>{h.b}</p>
+          <div className='hl'>
+            {HEADLINES.map(h => (
+              <button key={h.to} className='hlc' onClick={()=>go(0, h.to)}>
+                <span className='hlk'>{h.k}</span>
+                <span className='hlt'>{h.t}</span>
+                <span className='hlb'>{h.b}</span>
+                <span className='pc-cta'>SEE THE DATA →</span>
+              </button>
+            ))}
+          </div>
+
+          <div className='sh'>
+            <h2>WHAT I <span className='accent'>DO</span></h2>
+            <p>Three roles, one thread: finding what the data says and making it useful.</p>
+          </div>
+          <div className='rg'>
+            {ROLES.map(r => (
+              <div key={r.org} className='sc rc'>
+                <div className='sc-icon'>{r.icon}</div>
+                <h3>{r.org}</h3>
+                <div className='rc-role'>{r.role}</div>
+                <p>{r.body}</p>
+                {r.link.href
+                  ? <a className='pc-cta' href={r.link.href} target='_blank' rel='noopener noreferrer'>{r.link.label}</a>
+                  : <button className='pc-cta rc-btn' onClick={()=>go(r.link.tab, r.link.anchor)}>{r.link.label} →</button>}
               </div>
             ))}
           </div>
-          <div className='sh'>
+          <div className='sh' id='flagships'>
             <h2>FLAGSHIP <span className='accent'>CASE STUDIES</span></h2>
             <p>Problem, what I did, result. Liberty figures are counts and ratios; 2025 work was done by hand.</p>
           </div>
           <Flagships/>
+
+          <div className='band'>
+            <span>Hiring for game, data or business analysis?</span>
+            <a className='btn btn-gold' href={`mailto:${CONTACT.email}`}>✉ EMAIL ME</a>
+            <button className='btn btn-cream' onClick={copyEmail}>COPY EMAIL</button>
+            <a className='btn btn-cream' href={socials.linkedin} target='_blank' rel='noopener noreferrer'>LINKEDIN ↗</a>
+          </div>
 
           <div className='sh'>
             <h2>ROBLOX <span className='accent'>DATA LAB</span></h2>
@@ -441,6 +492,19 @@ export default function Landing() {
             <p>Window functions from Pulse&apos;s Postgres queries, simplified for reading. The full code is public on GitHub.</p>
           </div>
           <SqlShowcase/>
+
+          <div className='sh'>
+            <h2>HOW I <span className='accent'>WORK</span></h2>
+          </div>
+          <div className='sg' style={{marginBottom:48}}>
+            {HOW.map(h => (
+              <div key={h.k} className='sc'>
+                <div className='sc-icon' style={{fontFamily:'Bangers,sans-serif'}}>{h.k}</div>
+                <h3>{h.t}</h3>
+                <p>{h.b}</p>
+              </div>
+            ))}
+          </div>
 
           <div className='sh'>
             <h2>CORE <span className='accent'>SKILLS</span></h2>
@@ -461,6 +525,7 @@ export default function Landing() {
             <div className='cs'>Game, data and business analysis. Open to full-time remote roles and willing to travel. Hiring outside gaming? <Link href='/work' style={{color:'var(--ink)',fontWeight:800}}>See the plain version</Link>.</div>
             <div className='cbs'>
               <a className='btn btn-ink' href={`mailto:${CONTACT.email}`}>EMAIL →</a>
+              <button className='btn btn-cream' onClick={copyEmail}>COPY EMAIL</button>
               <a
                 className='btn btn-ink'
                 href={socials.linkedin}
@@ -667,6 +732,7 @@ export default function Landing() {
 
       </main>
 
+      <a className='fab' href={`mailto:${CONTACT.email}`} aria-label={`Email Eduardo at ${CONTACT.email}`}>✉ CONTACT ME</a>
       {modal && <RetentionModal onClose={()=>setModal(false)}/>}
       {toast && <div className='toast'>{toast}</div>}
     </>

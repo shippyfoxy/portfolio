@@ -38,9 +38,10 @@ export default function Work() {
       <main className='w'>
         <Link className='back' href='/'>← Gaming portfolio and Roblox Pulse</Link>
         <h1>Eduardo Bonilla Santos</h1>
-        <p className='lead'>Bilingual business and data analyst who turns messy operational data into decisions leadership acts on.</p>
+        <p className='lead'>Bilingual business and data analyst who turns messy operational data into decisions leadership acts on. Co-founder of Firebit Studios, a Roblox studio, since 2020.</p>
         <div className='links'>
           <span>San Juan, PR · open to remote, willing to travel</span>
+          <a href={`mailto:${CONTACT.email}`} style={{ background: '#a01215', color: '#fff', padding: '4px 12px', borderRadius: 6, textDecoration: 'none', fontWeight: 700 }}>Contact me</a>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           <a href={socials.linkedin} target='_blank' rel='noopener noreferrer'>LinkedIn</a>
           <a href='https://github.com/shippyfoxy' target='_blank' rel='noopener noreferrer'>GitHub</a>
