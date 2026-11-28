@@ -55,13 +55,18 @@ export const ROLES = [
 // The roles I'm applying for, shown at the top so recruiters can match me to an opening.
 export const TARGET_ROLES = ['Game Data Analyst', 'Product Analyst (games)', 'Business / BI Analyst'];
 
-// Quotes are published word for word, and only with the speaker's approval.
+// Published word for word with each speaker's approval. Digit's was drafted for him, at his request, from what he has seen first-hand.
 export const TESTIMONIALS = [
   {
     quote: 'One of the best examples of what the new generation can do for legacy companies such as this telecommunications one, one of the few people who believe in data driven decisions, reporting and execution and played a pivotal role on the success of the PNM (proactive network maintenance) project that restructured all Puerto Rico.',
     who: 'Robindranath Maharaj',
     org: 'Director of Technical Operations, Liberty Puerto Rico',
     context: 'PNM was Liberty\'s first proactive network maintenance program, built from the ground up. Liberty has since launched a network guarantee for its customers.',
+  },
+  {
+    quote: 'Edu\'s been part of Firebit since day one. Whenever we\'re arguing about what to build next or where to spend money, he\'s the one who comes back with the actual numbers, and most of the time he\'s right.',
+    who: 'Digit',
+    org: 'Owner, Firebit Studios',
   },
 ];
 

@@ -9,6 +9,7 @@ import socials from '../constants/socials';
 import { HERO, STATS, ROLES, HOW, TARGET_ROLES, TESTIMONIALS, skills, projects, findings, experience, badges, education, CONTACT } from '../data/profile';
 import { Flagships, DataLab, SqlShowcase, SHOWCASE_CSS } from './Showcase';
 import { PROOF, HEADLINES } from '../data/showcase';
+import { linkCompanies, COMPANY_CSS } from './Companies';
 
 // ─── RAW DATA (anonymized cohort retention demo) ─────────────────────────────
 const RAW = [
@@ -452,7 +453,7 @@ export default function Landing() {
   return (
     <>
       <Head><title>Eduardo Bonilla Santos · Game Data Analyst</title></Head>
-      <style dangerouslySetInnerHTML={{__html: S + SHOWCASE_CSS + READ_CSS}} />
+      <style dangerouslySetInnerHTML={{__html: S + SHOWCASE_CSS + READ_CSS + COMPANY_CSS}} />
 
       {/* HERO */}
       <section className='hero'>
@@ -464,7 +465,7 @@ export default function Landing() {
             <h1 className='htitle'>
               {HERO.pre}<span className='gold'>{HERO.mid}</span><br/>{HERO.bridge}<span className='gold'>{HERO.end}</span>{HERO.tail}
             </h1>
-            <p className='hsub'>{HERO.sub}</p>
+            <p className='hsub'>{linkCompanies(HERO.sub)}</p>
             <p className='hproof'>{PROOF}</p>
             <div className='looking' aria-label='Roles I am looking for'>
               <span className='looking-k'>LOOKING FOR</span>
@@ -534,7 +535,7 @@ export default function Landing() {
             {TESTIMONIALS.map(t => (
               <figure key={t.who} className='tq'>
                 <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption><b>{t.who}</b>, {t.org}</figcaption>
+                <figcaption><b>{t.who}</b>, {linkCompanies(t.org)}</figcaption>
                 {t.context && <p className='tq-c'>{t.context}</p>}
               </figure>
             ))}
@@ -548,9 +549,9 @@ export default function Landing() {
             {ROLES.map(r => (
               <div key={r.org} className='sc rc'>
                 <div className='sc-icon'>{r.icon}</div>
-                <h3>{r.org}</h3>
+                <h3>{linkCompanies(r.org)}</h3>
                 <div className='rc-role'>{r.role}</div>
-                <p>{r.body}</p>
+                <p>{linkCompanies(r.body)}</p>
                 {r.link.href
                   ? <a className='pc-cta' href={r.link.href} target='_blank' rel='noopener noreferrer'>{r.link.label}</a>
                   : <button className='pc-cta rc-btn' onClick={()=>go(r.link.tab, r.link.anchor)}>{r.link.label} →</button>}
@@ -637,7 +638,7 @@ export default function Landing() {
               <div key={i} className='tc'>
                 <div className='tc-top'>
                   <div>
-                    <div className='tc-co'>{e.company}</div>
+                    <div className='tc-co'>{linkCompanies(e.company)}</div>
                     <div className='tc-r'>{e.role} · {e.location}</div>
                   </div>
                   <div className='tc-d'>{e.date}</div>
