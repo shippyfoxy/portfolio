@@ -239,18 +239,18 @@ const HERO = {
   bridge: ' INTO ',
   end: 'PATTERNS',
   tail: '.',
-  sub: "Senior Data Analyst. Roblox platform veteran — not just familiar with the ecosystem, built inside it. I architect AI-integrated internal tooling, run cohort retention experiments, and surface behavioral signals that drive product decisions. High ownership. Always on.",
+  sub: "Senior Data Analyst. Roblox platform veteran: not just familiar with the ecosystem, built inside it. I architect AI-integrated internal tooling, run cohort retention analysis, and surface behavioral signals that drive product decisions. High ownership. Always on.",
 };
 
 const STATS = [
-  { k: '5+',   v: 'Years Analytics' },
+  { k: '3+',   v: 'Years Analytics' },
   { k: '3',    v: 'Industries' },
   { k: '40%',  v: 'Targets Beaten' },
   { k: '1k+',  v: 'Structures Mapped' },
 ];
 
 const skills = [
-  { icon:'🎮', title:'Player Analytics', body:'Roblox platform expertise, player behavior analysis, retention metrics, game loop optimization, A/B experimentation.' },
+  { icon:'🎮', title:'Player Analytics', body:'Roblox platform expertise, player behavior analysis, retention metrics, game loop optimization, cohort retention analysis.' },
   { icon:'🤖', title:'AI & Automation', body:'Workflows with Claude and Microsoft Copilot. Prompt engineering, automated reporting, and Power Automate playbook design.' },
   { icon:'📊', title:'Data & Strategy', body:'SQL, Power BI dashboard design, geospatial analysis (GIS), KPI monitoring, SAP and Oracle systems, data pipeline maintenance.' },
   { icon:'⚙️', title:'Process Improvement', body:'Workflow automation, SOP development, QA & compliance, multi team collaboration, and internal tooling documentation.' },
@@ -280,15 +280,15 @@ const projects = [
     name:'SAP Material Analysis Pipeline',
     tag:'SAP · UID ANALYSIS',
     client:'Liberty Puerto Rico',
-    desc:'Enterprise-scale material data extraction and cross-referencing in SAP. Price analysis, usage tracking, multi-quarter forecasting. Beat fiscal and operational targets by 40%. Backend data rigor at enterprise scale.',
-    chips:['SAP','Forecasting','+40% Targets'],
+    desc:'Enterprise-scale material data extraction and cross-referencing in SAP. Price analysis, usage tracking, multi-quarter forecasting. Backend data rigor at enterprise scale.',
+    chips:['SAP','Forecasting','Price Analysis'],
     visual:{ type:'emoji', e:'📦', bg:'#e9b04d' },
   },
   {
     name:'AI-Native Reporting Stack',
     tag:'CLAUDE · COPILOT',
     client:'Liberty Puerto Rico',
-    desc:'Built AI-first reporting infrastructure using Claude and Microsoft Copilot. Automated data interpretation, root cause analysis, and executive narrative generation. AI isn\'t a tool I reach for occasionally — it\'s integrated at every step.',
+    desc:'Built AI-first reporting infrastructure using Claude and Microsoft Copilot. Automated data interpretation, root cause analysis, and executive narrative generation. AI isn\'t a tool I reach for occasionally; it\'s integrated at every step.',
     chips:['Claude','Copilot','Prompt Eng.'],
     visual:{ type:'emoji', e:'🤖', bg:'#d81a1d' },
   },
@@ -310,10 +310,10 @@ const projects = [
   },
   {
     name:'Roblox Asset Pipeline Automation',
-    tag:'C# · ROBLOX',
-    client:'Firebit Dev. (Roblox)',
-    desc:'Utilized C# and automation scripts to optimize asset pipelines for a Roblox development studio, reducing manual data entry and speeding up delivery cycles. Managed large-scale digital asset libraries across multi-disciplinary teams. Cross-team coordination improvements cut production rework by 20%.',
-    chips:['C#','Asset Ops','-20% Rework'],
+    tag:'AUTOMATION · ROBLOX',
+    client:'Firebit Studios (Roblox studio)',
+    desc:'Used AI-assisted automation to optimize asset pipelines for a Roblox development studio, reducing manual data entry and speeding up delivery cycles. Managed large-scale digital asset libraries across multi-disciplinary teams. Cross-team coordination improvements cut production rework by 20%.',
+    chips:['AI Automation','Asset Ops','-20% Rework'],
     visual:{ type:'emoji', e:'🎮', bg:'#d81a1d' },
   },
   {
@@ -330,13 +330,21 @@ const projects = [
 const experience = [
   {
     company:'Liberty Puerto Rico',
+    role:'Fiber Documentation Specialist',
+    date:'SINCE APR 2026',
+    location:'San Juan, PR',
+    bullets:[],
+  },
+  {
+    company:'Liberty Puerto Rico',
     role:'Data Analyst / Business Systems Analyst (Contractor)',
-    date:'SINCE APR 2025',
+    date:'APR 2025 TO APR 2026',
     location:'San Juan, PR',
     bullets:[
       'Recruited directly by the VP and Director of VPTO to expand scope from regional data analysis to company wide business systems analysis.',
       'Integrated Claude and Microsoft Copilot into daily reporting workflows to automate data interpretation and generate polished executive insights.',
-      'Extracted and analyzed material data from SAP. Cross referenced UIDs for price analysis, usage tracking, and forecasting. Beat fiscal targets by 40%.',
+      'Extracted and analyzed material data from SAP. Cross referenced UIDs for price analysis, usage tracking, and forecasting.',
+      'Beat fiscal targets by 40% across the full contract scope.',
       'Designed dynamic executive Power BI dashboards to analyze recurring service failures and surface root causes.',
       'Built Power Automate playbooks; adapted to Oracle systems to ensure live data integrity.',
       'Served as strategic bridge between executive leadership and field teams.',
@@ -354,12 +362,12 @@ const experience = [
     ],
   },
   {
-    company:'Firebit Dev. (Roblox)',
+    company:'Firebit Studios (Roblox studio)',
     role:'Technical Operations Coordinator',
     date:'DEC 2020 TO FEB 2023',
     location:'Remote',
     bullets:[
-      'Utilized C# and automation scripts to optimize asset pipelines for a Roblox development studio, reducing manual data entry tasks and speeding up delivery cycles.',
+      'Used AI-assisted automation to optimize asset pipelines for a Roblox development studio, reducing manual data entry tasks and speeding up delivery cycles.',
       'Managed large-scale digital asset libraries for multi-disciplinary development teams, ensuring accurate metadata tagging and efficient retrieval systems.',
       'Coordinated asset delivery across multiple formats, improving cross-team communication and reducing production rework by 20%.',
     ],
@@ -373,7 +381,7 @@ const badges = [
 ];
 
 const education = [
-  {icon:'🎮',name:'B.S. Video Game Design & Programming',issuer:'Atlantic University · Concentration in C# · 3 Years Completed',bg:'#d81a1d',color:'#f5efe0'},
+  {icon:'🎮',name:'Video Game Design & Programming coursework',issuer:'Atlantic University · Concentration in C# · 3 years completed',bg:'#d81a1d',color:'#f5efe0'},
   {icon:'💻',name:'Computer Engineering',issuer:'Polytechnic University of Puerto Rico · 1 Year Completed',bg:'#1a1410',color:'#f5efe0'},
 ];
 
