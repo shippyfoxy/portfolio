@@ -275,6 +275,40 @@ body{
 const READ_CSS = `
 /* READABILITY: last in the sheet so it wins over the rules above. */
 .stat-k{font-family:'Inter',system-ui,sans-serif;font-weight:900;font-size:2.9rem;letter-spacing:-.03em;}
+.hlk,.tile b{font-family:'Inter',system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;}
+.lab a,.sqlc a,.pc-cta{font-size:1.05rem;}
+@media(max-width:640px){.fab{bottom:14px;right:14px;}}
+.stats-in{grid-template-columns:repeat(3,1fr);}
+.stat{padding:30px 18px;border-right:1px solid rgba(245,239,224,.15);border-bottom:1px solid rgba(245,239,224,.15);}
+.stat:nth-child(3n){border-right:0;}
+.stat-k{font-size:3.3rem;}
+.stat-v{font-size:.95rem;letter-spacing:.08em;line-height:1.4;max-width:240px;margin-left:auto;margin-right:auto;}
+@media(max-width:640px){.stats-in{grid-template-columns:repeat(2,1fr);}.stat{padding:24px 10px;}.stat:nth-child(3n){border-right:1px solid rgba(245,239,224,.15);}.stat:nth-child(2n){border-right:0;}.stat-k{font-size:2.4rem;}.stat-v{font-size:.8rem;}}
+.btn{font-size:1.2rem;padding:15px 24px;}
+.hctas .btn{font-size:1.2rem !important;}
+.nb{font-size:1.3rem;padding:12px 24px;}
+.sc{padding:28px;}
+.sc h3{font-size:1.35rem;}
+.sc p{font-size:1.06rem;}
+.sg{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px;}
+.hl,.rg{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+@media(max-width:1180px){.hl,.rg{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.hl,.rg{grid-template-columns:1fr;}}
+.hlc{padding:26px;}
+.hlk{font-size:3.8rem;}
+.hlt{font-size:1.2rem;}
+.hlb{font-size:1.04rem;}
+.pc-cta{font-size:1.2rem;}
+.rc-role{font-size:1rem;}
+.fsc h3{font-size:1.8rem;}
+.fsc dd{font-size:1.06rem;}
+.fsc dt{font-size:1.05rem;}
+.band span{font-size:1.8rem;}
+.band .btn{font-size:1.15rem;padding:12px 20px;}
+.ct{font-size:2.6rem;}
+.fab{font-size:1.15rem;padding:13px 22px;}
+@media(max-width:640px){.fab{padding:9px 14px;font-size:.95rem;}.nb{font-size:1.1rem;padding:10px 16px;}}
+
 .stat-v{font-size:.85rem;color:#e6dccb;}
 .sh p{font-size:1.06rem;color:#d9cfbf;max-width:640px;}
 .sc h3,.pn,.tc-co,.bd-n,.fsc h3,.sqlc h3,.chart-title,.vlabel,.m-title{font-family:'Inter',system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;text-transform:none;}

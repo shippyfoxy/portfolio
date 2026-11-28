@@ -7,14 +7,17 @@ export const HERO = {
   bridge: ' INTO ',
   end: 'PATTERNS',
   tail: '.',
-  sub: "Co-founder and game analyst at Firebit Studios, a Roblox studio with 7 live games and an 18,000+ member community. I built Roblox Pulse, live analytics for the whole Roblox market, and by day I turn messy operational data into decisions leadership acts on, in English and Spanish.",
+  sub: "On Roblox since 2006 and working with Roblox studios since 2020: I co-founded Firebit Studios (7 live games, an 18,000+ member community) and run its game analytics. I built Roblox Pulse, live analytics for the whole Roblox market. By day I'm a reporting and business analyst at Liberty Puerto Rico, part of Nasdaq-listed Liberty Latin America, and before that I analysed satellite data for U.S. Army and Navy projects at Maxar. Fluent in English and Spanish.",
 };
 
+// Every figure here is checkable: dates from the resume, counts from Roblox and Pulse.
 export const STATS = [
-  { k: '7',     v: 'Live Games at Firebit' },
-  { k: '18k+',  v: 'Firebit Community' },
-  { k: '8.5k+', v: 'Roblox Games Tracked' },
-  { k: '5+',    v: 'Years on Roblox Games' },
+  { k: '20 yrs', v: 'On Roblox, playing since 2006' },
+  { k: '6 yrs',  v: 'Working with Roblox studios, since 2020' },
+  { k: '7',      v: 'Live games at Firebit, which I co-founded' },
+  { k: '18k+',   v: 'Members in the Firebit community' },
+  { k: '8.5k+',  v: 'Roblox games tracked by my Pulse' },
+  { k: '+40%',   v: 'Over target at Liberty (Nasdaq: LILA)' },
 ];
 
 // What I do now, one card per role, shown first on the home page.
@@ -35,9 +38,16 @@ export const ROLES = [
   },
   {
     icon: '📊',
-    org: 'Liberty Communications of Puerto Rico',
-    role: 'Fiber Documentation Specialist, Reporting & Business Analysis',
-    body: 'Reporting, cost models and automation for a Puerto Rico telco: the make-vs-buy study that moved field work in-house, and the aging report that found 25% of completions missing.',
+    org: 'Liberty Puerto Rico',
+    role: 'Reporting & Business Analysis · part of Liberty Latin America (Nasdaq: LILA, 20+ countries)',
+    body: 'Reporting, cost models and automation for Puerto Rico\'s telecom network, which took over AT&T\'s Puerto Rico operations in 2020: the make-vs-buy study that moved field work in-house, and the aging report that found 25% of completions missing.',
+    link: { label: 'SEE THE EXPERIENCE', tab: 1 },
+  },
+  {
+    icon: '🛰️',
+    org: 'Maxar Technologies',
+    role: 'GIS Data Analyst · 2023 to 2025',
+    body: 'Satellite data analysis across 1,000+ structures for U.S. Army, Navy and Texas projects under strict accuracy rules. As peer reviewer, cut rework 15% with new QA workflows.',
     link: { label: 'SEE THE EXPERIENCE', tab: 1 },
   },
 ];
