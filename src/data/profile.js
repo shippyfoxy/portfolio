@@ -128,7 +128,7 @@ export const experience = [
     date:'DEC 2020 TO PRESENT',
     location:'Remote',
     bullets:[
-      'Co-founded the studio and have run its analytics and operations since 2020, across 7 live Roblox games, alongside my full-time roles.',
+      'Co-founded the studio and have run its analytics and operations since 2020, across 7 live Roblox games and an 18,000+ member community, alongside my full-time roles. Superuser in the studio\'s Roblox group, the top rank under the owner.',
       'AI-assisted automation for asset pipelines and large content libraries, cutting production rework 20%. Bilingual bridge between the dev team and operations.',
       'Built a script on Roblox\'s Open Cloud Analytics API that exports each game\'s own data: players, new vs returning, D1 and D7 retention, payers, revenue and platform.',
       'Showed a sponsored ad campaign rented players rather than building an audience: 93% new players, 2 to 3% D1 retention and at most 28 payers in 140 days, benchmarked against 21 PvE shooters in Pulse.',
