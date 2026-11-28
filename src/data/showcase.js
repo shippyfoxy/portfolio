@@ -10,7 +10,7 @@ export const HEADLINES = [
   { k: '7x', t: 'King Legacy\'s players after Update 11', b: 'Spotted in live Roblox market data from Pulse, my own analytics site.', to: 'king-legacy' },
 ];
 
-export const PROOF = 'Built Pulse: 8,500+ Roblox games tracked around the clock, with a free API.';
+export const PROOF = 'Built Pulse: 8,500+ Roblox games tracked since May 2026, 7.3 million readings, free API.';
 
 export const flagships = [
   {
@@ -21,7 +21,7 @@ export const flagships = [
     did: 'Built a pipeline that reads 8,500+ games around the clock into Postgres, then turned it into lifecycle stages, 90-day launch curves, update impact against matched weekdays, game pass pricing and a revenue model fit to Roblox\'s public payout tiers.',
     result: 'A free public site and API, with a methodology page that states every limit: all metrics are proxies from public data.',
     tools: ['Next.js', 'PostgreSQL', 'GitHub Actions', 'Recharts'],
-    tiles: [['8.5k+', 'games tracked'], ['2.6M+', 'readings'], ['$0', 'hosting']],
+    tiles: [['8.5k+', 'games tracked'], ['7.3M', 'readings'], ['May 2026', 'tracking since']],
     url: 'https://pulse.shipfox.me',
   },
   {

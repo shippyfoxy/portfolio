@@ -267,7 +267,33 @@ body{
 .rc-role{color:var(--primary);font-weight:800;font-size:.85rem;margin-top:4px;line-height:1.35;}
 .rc .pc-cta{margin-top:auto;padding-top:14px;}
 .rc-btn{background:none;border:0;cursor:pointer;text-align:left;padding:14px 0 0;}
+
 .toast{position:fixed;bottom:86px;right:26px;z-index:9999;background:var(--gold);color:var(--ink);padding:14px 22px;border:3px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);font-family:'Bangers',sans-serif;letter-spacing:.08em;font-size:1rem;border-radius:12px;}
+`;
+
+// Loaded after SHOWCASE_CSS so these readability rules win everywhere.
+const READ_CSS = `
+/* READABILITY: last in the sheet so it wins over the rules above. */
+.stat-k{font-family:'Inter',system-ui,sans-serif;font-weight:900;font-size:2.9rem;letter-spacing:-.03em;}
+.stat-v{font-size:.85rem;color:#e6dccb;}
+.sh p{font-size:1.06rem;color:#d9cfbf;max-width:640px;}
+.sc h3,.pn,.tc-co,.bd-n,.fsc h3,.sqlc h3,.chart-title,.vlabel,.m-title{font-family:'Inter',system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;text-transform:none;}
+.sc h3{font-size:1.2rem;line-height:1.25;}
+.sc p,.tc-x,.fsc dd,.sqlc p,.hlb{font-size:1rem;line-height:1.6;color:#2b231c;}
+.pb p{font-size:1rem !important;color:#2b231c !important;}
+.fsc h3{font-size:1.55rem;line-height:1.2;}
+.fsc dt{font-size:.95rem;}
+.chart-title{font-size:1.1rem;}
+.chart-sub{font-size:.95rem;color:#3a3129;}
+.vlabel{font-size:1rem;}
+.tc-co{font-size:1.3rem;}
+.tc-r{font-size:.95rem;}
+.bd-n{font-size:1.05rem;line-height:1.3;}
+.bd-s,.pmeta{font-size:.9rem;color:#4a4036;}
+.hlt{font-size:1.08rem;}
+.rc-role{font-size:.95rem;}
+.hsub{font-size:1.15rem;}
+.cs{font-size:1.02rem;color:#2b231c;}
 `;
 
 const TABS = ['🏠 Home','💼 Experience','📊 Projects','🏅 Credentials'];
@@ -381,7 +407,7 @@ export default function Landing() {
   return (
     <>
       <Head><title>Eduardo Bonilla Santos · Game Data Analyst</title></Head>
-      <style dangerouslySetInnerHTML={{__html: S + SHOWCASE_CSS}} />
+      <style dangerouslySetInnerHTML={{__html: S + SHOWCASE_CSS + READ_CSS}} />
 
       {/* HERO */}
       <section className='hero'>

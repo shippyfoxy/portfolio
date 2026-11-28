@@ -14,7 +14,7 @@ export const STATS = [
   { k: '7',     v: 'Live Games at Firebit' },
   { k: '18k+',  v: 'Firebit Community' },
   { k: '8.5k+', v: 'Roblox Games Tracked' },
-  { k: '3+',    v: 'Years Analytics' },
+  { k: '5+',    v: 'Years on Roblox Games' },
 ];
 
 // What I do now, one card per role, shown first on the home page.
@@ -29,8 +29,8 @@ export const ROLES = [
   {
     icon: '📈',
     org: 'Roblox Pulse',
-    role: 'Built and run solo · 2026',
-    body: 'Live analytics for the whole Roblox market: 8,500+ games read around the clock, launch benchmarks, update impact, game pass pricing and a revenue model, with a free API.',
+    role: 'Built and run solo · tracking since May 2026',
+    body: 'Live analytics for the whole Roblox market: 8,500+ games read every 30 minutes, 7.3 million player-count readings so far. Developers use it to check a launch against thousands of others, time updates, price game passes and estimate revenue, with a free API.',
     link: { label: 'OPEN PULSE ↗', href: 'https://pulse.shipfox.me' },
   },
   {
