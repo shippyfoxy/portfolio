@@ -181,6 +181,19 @@ body{
 .pchip{background:var(--gold);color:var(--ink);font-family:'Bangers',sans-serif;letter-spacing:.08em;font-size:.85rem;padding:3px 10px;border:3px solid var(--ink);border-radius:9999px;}
 .pchip.alt{background:var(--cream-2);}
 
+.flow{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:8px 0;padding:44px 14px 14px;}
+.flow-step{display:inline-flex;align-items:center;}
+.flow-arrow{font-weight:900;font-size:1.15rem;margin:0 6px;line-height:1;}
+.flow-box{background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 0 var(--ink);border-radius:10px;padding:5px 9px;font-weight:800;font-size:.78rem;white-space:nowrap;}
+
+/* FINDINGS */
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.fc{background:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;}
+.fc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 0 var(--ink);}
+.fc-k{font-family:'Bangers',sans-serif;color:var(--primary);font-size:2.4rem;line-height:1;}
+.fc-t{font-family:'Bangers',sans-serif;font-size:1.4rem;color:var(--ink);letter-spacing:.02em;line-height:1.05;}
+.fc-b{color:rgba(26,20,16,.78);font-size:.9rem;line-height:1.55;font-weight:500;}
+
 /* TIMELINE / EXPERIENCE */
 .tl{display:flex;flex-direction:column;gap:22px;}
 .tc{background:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);border-radius:20px;padding:22px;}
@@ -233,132 +246,166 @@ body{
 const TABS = ['🏠 Home','💼 Experience','📊 Projects','🏅 Credentials'];
 
 const HERO = {
-  kicker: '✦ OPEN TO QUESTS · SAN JUAN PR',
+  kicker: '✦ OPEN TO REMOTE ROLES · SAN JUAN PR',
   pre: 'I TURN ',
   mid: 'PLAYERS',
   bridge: ' INTO ',
   end: 'PATTERNS',
   tail: '.',
-  sub: "Senior Data Analyst. Roblox platform veteran: not just familiar with the ecosystem, built inside it. I architect AI-integrated internal tooling, run cohort retention analysis, and surface behavioral signals that drive product decisions. High ownership. Always on.",
+  sub: "Game Data Analyst. Roblox player since 2006. I built Pulse, live analytics for the whole Roblox market, and I turn messy operational data into decisions leadership acts on, in English and Spanish.",
 };
 
 const STATS = [
-  { k: '3+',   v: 'Years Analytics' },
-  { k: '3',    v: 'Industries' },
-  { k: '40%',  v: 'Targets Beaten' },
-  { k: '1k+',  v: 'Structures Mapped' },
+  { k: '8.5k+', v: 'Roblox Games Tracked' },
+  { k: '3+',    v: 'Years Analytics' },
+  { k: '+40%',  v: 'Over Target, Contract' },
+  { k: '450k+', v: 'Records Consolidated' },
+];
+
+const HOW = [
+  { k: '01', t: 'Find the problem in the data', b: 'Reconcile sources, test the obvious explanation and look for what standard reporting misses.' },
+  { k: '02', t: 'Build the fix', b: 'Models, dashboards and automations that run without me: Python, SQL, Power BI, Power Automate.' },
+  { k: '03', t: 'Train people to use it', b: 'Guides and meetings in English and Spanish, from field technicians to the VP.' },
 ];
 
 const skills = [
-  { icon:'🎮', title:'Player Analytics', body:'Roblox platform expertise, player behavior analysis, retention metrics, game loop optimization, cohort retention analysis.' },
-  { icon:'🤖', title:'AI & Automation', body:'Workflows with Claude and Microsoft Copilot. Prompt engineering, automated reporting, and Power Automate playbook design.' },
-  { icon:'📊', title:'Data & Strategy', body:'SQL and Postgres, scheduled data pipelines (GitHub Actions), Power BI dashboard design, geospatial analysis (GIS), KPI monitoring, SAP and Oracle systems.' },
-  { icon:'⚙️', title:'Process Improvement', body:'Workflow automation, SOP development, QA & compliance, multi team collaboration, and internal tooling documentation.' },
-  { icon:'🌎', title:'Bilingual Edge', body:'Native English/Spanish proficiency. Expert in Puerto Rico market dynamics. Strategic bridge between executive leadership and field teams.' },
-  { icon:'🛰️', title:'Geospatial Intelligence', body:'2D/3D spatial analysis for aerospace and defense. Refining geospatial data for critical mapping and logistics under regulated QA.' },
+  { icon:'🎮', title:'Player Analytics', body:'Cohort retention, segmentation, launch benchmarks, update impact and lifecycle stages, built on live Roblox data in Pulse.' },
+  { icon:'📈', title:'Analysis', body:'Before/after impact analysis, correlation and R², forecasting, KPI design, queue math (Little\'s law), data validation and reconciliation.' },
+  { icon:'📊', title:'Data & BI', body:'SQL (PostgreSQL), Python (pandas), Power BI, Power Query (M), advanced Excel, Microsoft Fabric, SAP, Oracle, SharePoint.' },
+  { icon:'🤖', title:'AI & Automation', body:'Claude and Claude Code, Copilot, AI agents with human review, Power Automate, Microsoft Forms. Every output validated.' },
+  { icon:'🌐', title:'Web', body:'JavaScript, React, Next.js, Recharts, Vercel, Neon Postgres, GitHub Actions.' },
+  { icon:'🌎', title:'Bilingual Edge', body:'Native English and Spanish. Works across field, analytical and executive audiences, and leads meetings in both languages.' },
 ];
 
 const projects = [
   {
     name:'Roblox Pulse',
-    tag:'LIVE DEMO · ROBLOX',
-    client:'Personal Project',
-    desc:'Roblox analytics platform I run end to end. A scheduled pipeline (GitHub Actions into Postgres) tracks 8,500+ games around the clock and feeds player trends, launch benchmarks, retention after updates, studio and genre leaderboards, game pass pricing, and a revenue model checked against public disclosures. Public JSON API, CSV exports, 148 automated tests, $0 hosting. Built with Claude Code as an AI-assisted workflow. Click to explore.',
-    chips:['Next.js · TypeScript','Postgres','8.5k+ Games'],
+    tag:'LIVE · ROBLOX',
+    client:'Built and run solo',
+    desc:'Live analytics for the whole Roblox market: 8,500+ games read around the clock into Postgres. Lifecycle stages, 90-day launch percentile curves, update impact against matched weekdays, session length from Little\'s law, game pass pricing and a revenue model fit to public payout tiers. Free API and a public methodology page that shows its limits: every metric is a proxy from public data.',
+    chips:['Next.js','Postgres','Free API'],
     url:'https://pulse.shipfox.me',
     visual:{ type:'iframe', src:'https://pulse.shipfox.me' },
   },
   {
-    name:'Liberty Executive BI Dashboards',
-    tag:'POWER BI · LIBERTY PR',
-    client:'Liberty Puerto Rico',
-    desc:'Designed and maintained executive Power BI dashboards for one of Puerto Rico\'s largest telcos. Surfaced recurring service failures, drove C-suite process decisions, and maintained data integrity under continuous production pressure.',
-    chips:['Power BI','SQL','Telecom'],
-    visual:{ type:'emoji', e:'📊', bg:'#1a1410' },
-  },
-  {
-    name:'SAP Material Analysis Pipeline',
-    tag:'SAP · UID ANALYSIS',
-    client:'Liberty Puerto Rico',
-    desc:'Enterprise-scale material data extraction and cross-referencing in SAP. Price analysis, usage tracking, multi-quarter forecasting. Backend data rigor at enterprise scale.',
-    chips:['SAP','Forecasting','Price Analysis'],
-    visual:{ type:'emoji', e:'📦', bg:'#e9b04d' },
-  },
-  {
-    name:'AI-Native Reporting Stack',
-    tag:'CLAUDE · COPILOT',
-    client:'Liberty Puerto Rico',
-    desc:'Built AI-first reporting infrastructure using Claude and Microsoft Copilot. Automated data interpretation, root cause analysis, and executive narrative generation. AI isn\'t a tool I reach for occasionally; it\'s integrated at every step.',
-    chips:['Claude','Copilot','Prompt Eng.'],
-    visual:{ type:'emoji', e:'🤖', bg:'#d81a1d' },
-  },
-  {
-    name:'Power Automate Enterprise Playbooks',
-    tag:'AUTOMATION · ORACLE',
-    client:'Liberty Puerto Rico',
-    desc:'Designed automated reporting playbooks and internal SOPs using Power Automate. Adapted to live Oracle systems to maintain data integrity across enterprise stakeholder workflows with zero tolerance for downtime.',
-    chips:['Power Automate','Oracle','SOP'],
-    visual:{ type:'emoji', e:'⚡', bg:'#1a1410' },
-  },
-  {
-    name:'Maxar Geospatial QA Pipeline',
-    tag:'GIS · AEROSPACE',
-    client:'Maxar Technologies',
-    desc:'2D/3D spatial analysis of satellite data for 1,000+ aerospace and defense structures. Implemented Peer Reviewer QA workflows that cut rework time by 15%. When the data requirements are military-grade, every row counts.',
-    chips:['GIS','2D/3D','-15% Rework'],
-    visual:{ type:'emoji', e:'🛰️', bg:'#e9b04d' },
-  },
-  {
-    name:'Roblox Asset Pipeline Automation',
-    tag:'AUTOMATION · ROBLOX',
-    client:'Firebit Studios (Roblox studio)',
-    desc:'Used AI-assisted automation to optimize asset pipelines for a Roblox development studio, reducing manual data entry and speeding up delivery cycles. Managed large-scale digital asset libraries across multi-disciplinary teams. Cross-team coordination improvements cut production rework by 20%.',
-    chips:['AI Automation','Asset Ops','-20% Rework'],
-    visual:{ type:'emoji', e:'🎮', bg:'#d81a1d' },
-  },
-  {
     name:'Player Retention Dashboard',
-    tag:'ANALYTICS DEMO',
-    client:'Anonymized Cohort Data',
-    desc:'Live internal dashboard tracking D1 through D14 cohort retention across 89 days of real anonymized game data. This is the kind of tooling I build. Click to explore the charts.',
-    chips:['Recharts','Cohorting','Live Demo'],
+    tag:'NDA · REAL DATA',
+    client:'Roblox game, name withheld',
+    desc:'Real per-user D1 to D14 cohort retention over 89 days (Feb to May 2026): D1 about 7.6%, D7 about 0.85%, D14 about 0.55%. Built as a Recharts dashboard. Click to explore.',
+    chips:['Recharts','Cohorts','Live Demo'],
     onClick:'modal',
     visual:{ type:'chart' },
+  },
+  {
+    name:'Make vs Buy: Field Maintenance',
+    tag:'CASE STUDY · 2025',
+    client:'Liberty Puerto Rico',
+    desc:'Problem: was contracted field work worth it? Did: priced 7,757 tasks across 347 nodes and 5 crews (68 techs) with the rate card and SAP prices. Result: contractors cost about 20x more in labour per node and took about 3x longer (19.9 vs 6.9 days). Leadership moved to in-house crews at scale.',
+    chips:['Excel','SAP','Cost Model'],
+    visual:{ type:'flow', steps:['7,757 tasks','Rate card + SAP','20x cost, 3x slower','Moved in-house'], bg:'#1a1410' },
+  },
+  {
+    name:'The Invisible 25%',
+    tag:'CASE STUDY · 2026',
+    client:'Liberty Puerto Rico',
+    desc:'Problem: the Director\'s weekly aging report didn\'t match the live system. Did: rebuilt it (weeks 2 to 45, 14 charts, 5-day SLA) and traced the gap. Result: about 25% of completions were missing from standard reporting; fixing a misalignment raised correlation with the live system from 0.14 to 0.86, and queue math sized the path back to SLA.',
+    chips:['Power Query','Little\'s Law','Reporting'],
+    visual:{ type:'flow', steps:['Aging report','25% missing','r 0.14 to 0.86','Path to SLA'], bg:'#e9b04d' },
+  },
+  {
+    name:'Repairs That Didn\'t Last',
+    tag:'CASE STUDY · 2025',
+    client:'Liberty Puerto Rico',
+    desc:'Quality score rose from 57.6 to 87.9 across 1,143 repaired nodes. A follow-up study found 62% of 811 nodes slipped after repair, turning a success metric into a quality question. Separately, 52,000+ modem records showed R² under 0.01 against quality, ruling out usage as the driver.',
+    chips:['Impact Analysis','R²','Python'],
+    visual:{ type:'flow', steps:['1,143 repairs','57.6 to 87.9','62% slipped','Quality question'], bg:'#d81a1d' },
+  },
+  {
+    name:'Node Health Bands',
+    tag:'PYTHON · 2026',
+    client:'Liberty Puerto Rico',
+    desc:'A pandas algorithm sorts about 3,600 network nodes into 4 health bands with a two-week trend; one deep dive found 396 nodes degraded in a week across 9 tech bases. Tested a vendor score against Viavi XperTrack across 3,647 nodes (66.9% to 68.7% agreement).',
+    chips:['Python','pandas','Validation'],
+    visual:{ type:'flow', steps:['3,600 nodes','4 health bands','2-week trend','396 flagged'], bg:'#1a1410' },
+  },
+  {
+    name:'SpliceTrace and the Splice Database',
+    tag:'REQUIREMENTS · 2026',
+    client:'Liberty Puerto Rico',
+    desc:'Consolidated 4,300+ legacy spreadsheets into a 450,000+ record splice database and corrected a key figure overstated by more than double. Defined requirements for SpliceTrace, which turns service orders into field work packages, and directed the developer from a 9-screen prototype to production.',
+    chips:['Data Model','Requirements','Product'],
+    visual:{ type:'flow', steps:['4,300+ sheets','450k records','9-screen prototype','Production'], bg:'#e9b04d' },
+  },
+  {
+    name:'Maxar Geospatial QA',
+    tag:'GIS · DEFENCE',
+    client:'Maxar Technologies (through Wovenware)',
+    desc:'Spatial analysis of satellite data across 1,000+ structures for U.S. Army, Navy and Texas projects under strict accuracy requirements. As peer reviewer, cut rework 15% with new QA workflows.',
+    chips:['GIS','QA','-15% Rework'],
+    visual:{ type:'flow', steps:['Satellite data','2D/3D analysis','Peer review','-15% rework'], bg:'#d81a1d' },
+  },
+];
+
+// Figures as read from pulse.shipfox.me in late November 2026.
+const findings = [
+  {
+    k:'7x',
+    title:'An update that multiplied a game',
+    body:'King Legacy averaged about 5,500 players through October. Update 11 Part 1 and a Halloween event landed on 6 Nov: daily new visits went from 443k to 2.8M in two days, and the 7-day average peaked at 40,066. Three weeks on it still held 88% of that peak, so the update carried it, not a one-day spike.',
+    url:'https://pulse.shipfox.me/games/1451439645',
+  },
+  {
+    k:'2.5x',
+    title:'Checking the revenue model',
+    body:'Pulse estimates revenue from Roblox\'s Top Earning rank, since Roblox publishes no amounts. The one company-reported figure, Bloxburg\'s SEK 19M for Jul to Sep 2026 (about $0.67M a month), shows the model reading about 2.5 times low there. So every figure carries a range and an estimate label, and the check is published.',
+    url:'https://pulse.shipfox.me/methodology#revenue-checks',
+  },
+  {
+    k:'199',
+    title:'What game passes cost',
+    body:'Every pass of 1,714 games averaging 1,000+ players, read daily: 89% sell passes, the median costs 199 Robux (about 53c to the creator), and 99, 199 and 299 are the most used prices. Games in the Top Earning list charge more, a median of 250. Roblox hides sales, so this is pricing, not revenue.',
+    url:'https://pulse.shipfox.me/passes',
   },
 ];
 
 const experience = [
   {
-    company:'Liberty Puerto Rico',
-    role:'Fiber Documentation Specialist',
-    date:'SINCE APR 2026',
-    location:'San Juan, PR',
-    bullets:[],
-  },
-  {
-    company:'Liberty Puerto Rico',
-    role:'Data Analyst / Business Systems Analyst (Contractor)',
-    date:'APR 2025 TO APR 2026',
+    company:'Liberty Communications of Puerto Rico',
+    role:'Fiber Documentation Specialist, Reporting & Business Analysis',
+    date:'APR 2026 TO PRESENT',
     location:'San Juan, PR',
     bullets:[
-      'Recruited directly by the VP and Director of VPTO to expand scope from regional data analysis to company wide business systems analysis.',
-      'Integrated Claude and Microsoft Copilot into daily reporting workflows to automate data interpretation and generate polished executive insights.',
-      'Extracted and analyzed material data from SAP. Cross referenced UIDs for price analysis, usage tracking, and forecasting.',
-      'Beat fiscal targets by 40% across the full contract scope.',
-      'Designed dynamic executive Power BI dashboards to analyze recurring service failures and surface root causes.',
-      'Built Power Automate playbooks; adapted to Oracle systems to ensure live data integrity.',
-      'Served as strategic bridge between executive leadership and field teams.',
+      'Own B2B fiber assignment for Puerto Rico and USVI: 500+ circuit assignments for enterprise, healthcare, government and carrier clients across 30+ hubs, with turnaround 65% faster.',
+      'Found about 25% of completions missing from the Director\'s weekly aging report and raised its correlation with the live system from 0.14 to 0.86.',
+      'Built a SharePoint-connected Power Query report (958 cleared orders over 53 weeks) the team refreshes without me.',
+      'Run a daily AI agent that drafts the morning queue summary and work packages for human approval, phase 1 of a 3-phase automation roadmap I defined.',
+      'Rebuilt the field capacity model for 20 technicians across 6 regions: demand at about 2x plan, 4 unmodelled work streams and a headcount gap.',
+      'Consolidated 4,300+ legacy spreadsheets into a 450,000+ record splice database.',
     ],
   },
   {
-    company:'Maxar Technologies Holdings Inc.',
+    company:'Liberty Communications of Puerto Rico',
+    role:'Data Analyst, then Business Analyst, Proactive Network Maintenance (contract via AppleOne)',
+    date:'APR 2025 TO APR 2026',
+    location:'San Juan, PR',
+    bullets:[
+      'Make-vs-buy study of 7,757 field tasks: contractors cost about 20x more per node and took about 3x longer. Leadership moved to in-house crews at scale.',
+      'Measured repair impact across 1,143 nodes (quality 57.6 to 87.9), then found 62% of 811 nodes slipped afterwards.',
+      'ABC inventory analysis of 185 materials with safety stock and reorder points; 2025 node-hardening bill of materials used to set purchase quantities.',
+      'KPI reviews of 32,166 maintenance requests over 37 weeks; daily node health ranking for the VP of Technical Operations.',
+      'Led daily operations meetings with supervisors, the Director and the VP in English and Spanish.',
+      'Beat targets by 40% across the full contract scope. All by hand, self-taught.',
+    ],
+  },
+  {
+    company:'Maxar Technologies (through Wovenware)',
     role:'GIS Data Analyst, Geospatial Intelligence & Quality',
     date:'MAR 2023 TO MAR 2025',
     location:'San Juan, PR',
     bullets:[
-      'Conducted broad 2D/3D spatial analysis of satellite data for 1,000+ aerospace and defense structures.',
-      'Implemented new QA workflows and compliance procedures as Peer Reviewer. Cut rework time by 15% across regulated military contracts.',
-      'Prepared user guides and trained new analysts on complex spatial business systems.',
+      'Spatial analysis of satellite data across 1,000+ structures for U.S. Army, Navy and Texas projects.',
+      'As peer reviewer, cut rework 15% with new QA workflows. Trained incoming analysts and wrote user guides.',
+      'Self-taught Power BI; went from minimum wage to a merit promotion.',
     ],
   },
   {
@@ -367,22 +414,21 @@ const experience = [
     date:'DEC 2020 TO FEB 2023',
     location:'Remote',
     bullets:[
-      'Used AI-assisted automation to optimize asset pipelines for a Roblox development studio, reducing manual data entry tasks and speeding up delivery cycles.',
-      'Managed large-scale digital asset libraries for multi-disciplinary development teams, ensuring accurate metadata tagging and efficient retrieval systems.',
-      'Coordinated asset delivery across multiple formats, improving cross-team communication and reducing production rework by 20%.',
+      'Technical operations for a Roblox game studio: AI-assisted automation for asset pipelines and large content libraries, cutting production rework 20%.',
+      'Bilingual bridge between the dev team and operations.',
     ],
   },
 ];
 
 const badges = [
-  {icon:'📊',name:'Google Data Analytics Professional Certificate',issuer:'Google',bg:'#d81a1d',color:'#f5efe0'},
-  {icon:'🌍',name:'Going Places with Spatial Analysis',issuer:'ESRI',bg:'#e9b04d',color:'#1a1410'},
-  {icon:'🔧',name:'Computer Repair and Technician Certificate',issuer:'Senator José Nadal Power Program',bg:'#1a1410',color:'#f5efe0'},
+  {icon:'📊',name:'Google Data Analytics Professional Certificate',issuer:'Google · July 2025',bg:'#d81a1d',color:'#f5efe0'},
+  {icon:'🌍',name:'Going Places with Spatial Analysis',issuer:'Esri · March 2025',bg:'#e9b04d',color:'#1a1410'},
+  {icon:'🗺️',name:'Getting Started with GIS',issuer:'Esri · July 2024',bg:'#1a1410',color:'#f5efe0'},
 ];
 
 const education = [
-  {icon:'🎮',name:'Video Game Design & Programming coursework',issuer:'Atlantic University · Concentration in C# · 3 years completed',bg:'#d81a1d',color:'#f5efe0'},
-  {icon:'💻',name:'Computer Engineering',issuer:'Polytechnic University of Puerto Rico · 1 Year Completed',bg:'#1a1410',color:'#f5efe0'},
+  {icon:'🎮',name:'Video Game Design & Programming coursework',issuer:'Atlantic University · 3 years completed',bg:'#d81a1d',color:'#f5efe0'},
+  {icon:'💻',name:'Computer Engineering coursework',issuer:'Polytechnic University of Puerto Rico · 1 year completed',bg:'#1a1410',color:'#f5efe0'},
 ];
 
 const CONTACT = {
@@ -517,8 +563,8 @@ export default function Landing() {
             <div className='avcard'>
               <span className='avface'>🦊</span>
               <div className='avtag'>
-                <span className='ti'>LVL 99</span>
-                <span className='tp'>DATA SAMURAI</span>
+                <span className='ti'>ROBLOX</span>
+                <span className='tp'>DATA ANALYST</span>
               </div>
             </div>
           </div>
@@ -548,8 +594,20 @@ export default function Landing() {
 
         {tab===0 && <>
           <div className='sh'>
-            <h2>CLASS <span className='accent'>SKILLS</span></h2>
-            <p>The toolkit I bring into every game studio raid.</p>
+            <h2>HOW I <span className='accent'>WORK</span></h2>
+          </div>
+          <div className='sg' style={{marginBottom:48}}>
+            {HOW.map(h => (
+              <div key={h.k} className='sc'>
+                <div className='sc-icon' style={{fontFamily:'Bangers,sans-serif'}}>{h.k}</div>
+                <h3>{h.t}</h3>
+                <p>{h.b}</p>
+              </div>
+            ))}
+          </div>
+          <div className='sh'>
+            <h2>CORE <span className='accent'>SKILLS</span></h2>
+            <p>What I bring to a game studio&apos;s analytics team.</p>
           </div>
           <div className='sg'>
             {skills.map(s => (
@@ -562,8 +620,8 @@ export default function Landing() {
           </div>
 
           <div className='cbox'>
-            <div className='ct'>RECRUIT ME</div>
-            <div className='cs'>Roblox-native. AI-integrated. Built for high-stakes, high-ownership game analytics. Open to full-time and remote roles.</div>
+            <div className='ct'>LET&apos;S TALK</div>
+            <div className='cs'>Game, data and business analysis. Open to full-time remote roles and willing to travel.</div>
             <div className='cbs'>
               <a className='btn btn-ink' href={`mailto:${CONTACT.email}`}>EMAIL →</a>
               <a
@@ -580,7 +638,7 @@ export default function Landing() {
 
         {tab===1 && <>
           <div className='sh'>
-            <h2>QUEST <span className='accent'>LOG</span></h2>
+            <h2>WORK <span className='accent'>EXPERIENCE</span></h2>
             <p>Gaming, aerospace, and telecom. Where I&apos;ve built data systems.</p>
           </div>
           <div className='tl'>
@@ -633,6 +691,13 @@ export default function Landing() {
                       </ResponsiveContainer>
                     </div>
                   )}
+                  {p.visual?.type==='flow' && (
+                    <div className='flow' style={{background:p.visual.bg}} aria-hidden='true'>
+                      {p.visual.steps.map((st,k) => (
+                        <span key={st} className='flow-step'>{k > 0 && <span className='flow-arrow' style={{color:p.visual.bg==='#1a1410'?'var(--cream)':'var(--ink)'}}>→</span>}<span className='flow-box'>{st}</span></span>
+                      ))}
+                    </div>
+                  )}
                   {p.visual?.type==='emoji' && (
                     <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'4rem',background:p.visual.bg||'var(--cream-2)'}}>
                       {p.visual.e}
@@ -675,8 +740,23 @@ export default function Landing() {
                 </div>
 
                 <div className='sh' style={{marginTop:56}}>
+                  <h2>WHAT PULSE <span className='accent'>FOUND</span></h2>
+                  <p>Analysis from Roblox Pulse, November 2026. Each card opens the live page behind it.</p>
+                </div>
+                <div className='fg'>
+                  {findings.map(f => (
+                    <a key={f.title} className='fc' href={f.url} target='_blank' rel='noopener noreferrer'>
+                      <div className='fc-k'>{f.k}</div>
+                      <div className='fc-t'>{f.title}</div>
+                      <p className='fc-b'>{f.body}</p>
+                      <div className='pc-cta'>SEE THE DATA ↗</div>
+                    </a>
+                  ))}
+                </div>
+
+                <div className='sh' style={{marginTop:56}}>
                   <h2>CASE <span className='accent'>STUDIES</span></h2>
-                  <p>Selected work from past roles. Not standalone artifacts. Just descriptions of what I shipped.</p>
+                  <p>Problem, what I did, result. Internal figures shown as counts and ratios only.</p>
                 </div>
                 <div className='pg'>
                   {studies.map(p => (
@@ -708,7 +788,7 @@ export default function Landing() {
           </div>
 
           <div className='sh' style={{marginTop:48}}>
-            <h2>EDUCATION <span className='accent'>LOG</span></h2>
+            <h2>EDU<span className='accent'>CATION</span></h2>
           </div>
           <div className='bgg'>
             {education.map((b,i) => (
