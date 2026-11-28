@@ -1,0 +1,176 @@
+// Profile content shared by the home page and /work. Facts from the Nov 2026 source pack.
+
+export const HERO = {
+  kicker: '✦ OPEN TO REMOTE ROLES · SAN JUAN PR',
+  pre: 'I TURN ',
+  mid: 'PLAYERS',
+  bridge: ' INTO ',
+  end: 'PATTERNS',
+  tail: '.',
+  sub: "Game Data Analyst. Roblox player since 2006. I built Pulse, live analytics for the whole Roblox market, and I turn messy operational data into decisions leadership acts on, in English and Spanish.",
+};
+
+export const STATS = [
+  { k: '8.5k+', v: 'Roblox Games Tracked' },
+  { k: '3+',    v: 'Years Analytics' },
+  { k: '+40%',  v: 'Over Target, Contract' },
+  { k: '450k+', v: 'Records Consolidated' },
+];
+
+export const HOW = [
+  { k: '01', t: 'Find the problem in the data', b: 'Reconcile sources, test the obvious explanation and look for what standard reporting misses.' },
+  { k: '02', t: 'Build the fix', b: 'Models, dashboards and automations that run without me: Python, SQL, Power BI, Power Automate.' },
+  { k: '03', t: 'Train people to use it', b: 'Guides and meetings in English and Spanish, from field technicians to the VP.' },
+];
+
+export const skills = [
+  { icon:'🎮', title:'Player Analytics', body:'Cohort retention, segmentation, launch benchmarks, update impact and lifecycle stages, built on live Roblox data in Pulse.' },
+  { icon:'📈', title:'Analysis', body:'Before/after impact analysis, correlation and R², forecasting, KPI design, queue math (Little\'s law), data validation and reconciliation.' },
+  { icon:'📊', title:'Data & BI', body:'SQL (PostgreSQL), Python (pandas), Power BI, Power Query (M), advanced Excel, Microsoft Fabric, SAP, Oracle, SharePoint.' },
+  { icon:'🤖', title:'AI & Automation', body:'Claude and Claude Code, Copilot, AI agents with human review, Power Automate, Microsoft Forms. Every output validated.' },
+  { icon:'🌐', title:'Web', body:'JavaScript, React, Next.js, Recharts, Vercel, Neon Postgres, GitHub Actions.' },
+  { icon:'🌎', title:'Bilingual Edge', body:'Native English and Spanish. Works across field, analytical and executive audiences, and leads meetings in both languages.' },
+];
+
+export const projects = [
+  {
+    name:'Roblox Pulse',
+    tag:'LIVE · ROBLOX',
+    client:'Built and run solo',
+    desc:'Live analytics for the whole Roblox market: 8,500+ games read around the clock into Postgres. Lifecycle stages, 90-day launch percentile curves, update impact against matched weekdays, session length from Little\'s law, game pass pricing and a revenue model fit to public payout tiers. Free API and a public methodology page that shows its limits: every metric is a proxy from public data.',
+    chips:['Next.js','Postgres','Free API'],
+    url:'https://pulse.shipfox.me',
+    visual:{ type:'iframe', src:'https://pulse.shipfox.me' },
+  },
+  {
+    name:'Player Retention Dashboard',
+    tag:'NDA · REAL DATA',
+    client:'Roblox game, name withheld',
+    desc:'Real per-user D1 to D14 cohort retention over 89 days (Feb to May 2026): D1 about 7.6%, D7 about 0.85%, D14 about 0.55%. Built as a Recharts dashboard. Click to explore.',
+    chips:['Recharts','Cohorts','Live Demo'],
+    onClick:'modal',
+    visual:{ type:'chart' },
+  },
+  {
+    name:'Repairs That Didn\'t Last',
+    tag:'CASE STUDY · 2025',
+    client:'Liberty Puerto Rico',
+    desc:'Quality score rose from 57.6 to 87.9 across 1,143 repaired nodes. A follow-up study found 62% of 811 nodes slipped after repair, turning a success metric into a quality question. Separately, 52,000+ modem records showed R² under 0.01 against quality, ruling out usage as the driver.',
+    chips:['Impact Analysis','R²','Python'],
+    visual:{ type:'flow', steps:['1,143 repairs','57.6 to 87.9','62% slipped','Quality question'], bg:'#d81a1d' },
+  },
+  {
+    name:'Node Health Bands',
+    tag:'PYTHON · 2026',
+    client:'Liberty Puerto Rico',
+    desc:'A pandas algorithm sorts about 3,600 network nodes into 4 health bands with a two-week trend; one deep dive found 396 nodes degraded in a week across 9 tech bases. Tested a vendor score against Viavi XperTrack across 3,647 nodes (66.9% to 68.7% agreement).',
+    chips:['Python','pandas','Validation'],
+    visual:{ type:'flow', steps:['3,600 nodes','4 health bands','2-week trend','396 flagged'], bg:'#1a1410' },
+  },
+  {
+    name:'SpliceTrace and the Splice Database',
+    tag:'REQUIREMENTS · 2026',
+    client:'Liberty Puerto Rico',
+    desc:'Consolidated 4,300+ legacy spreadsheets into a 450,000+ record splice database and corrected a key figure overstated by more than double. Defined requirements for SpliceTrace, which turns service orders into field work packages, and directed the developer from a 9-screen prototype to production.',
+    chips:['Data Model','Requirements','Product'],
+    visual:{ type:'flow', steps:['4,300+ sheets','450k records','9-screen prototype','Production'], bg:'#e9b04d' },
+  },
+  {
+    name:'Maxar Geospatial QA',
+    tag:'GIS · DEFENCE',
+    client:'Maxar Technologies (through Wovenware)',
+    desc:'Spatial analysis of satellite data across 1,000+ structures for U.S. Army, Navy and Texas projects under strict accuracy requirements. As peer reviewer, cut rework 15% with new QA workflows.',
+    chips:['GIS','QA','-15% Rework'],
+    visual:{ type:'flow', steps:['Satellite data','2D/3D analysis','Peer review','-15% rework'], bg:'#d81a1d' },
+  },
+];
+
+// Figures as read from pulse.shipfox.me in late November 2026.
+export const findings = [
+  {
+    k:'7x',
+    title:'An update that multiplied a game',
+    body:'King Legacy averaged about 5,500 players through October. Update 11 Part 1 and a Halloween event landed on 6 Nov: daily new visits went from 443k to 2.8M in two days, and the 7-day average peaked at 40,066. Three weeks on it still held 88% of that peak, so the update carried it, not a one-day spike.',
+    url:'https://pulse.shipfox.me/games/1451439645',
+  },
+  {
+    k:'2.5x',
+    title:'Checking the revenue model',
+    body:'Pulse estimates revenue from Roblox\'s Top Earning rank, since Roblox publishes no amounts. The one company-reported figure, Bloxburg\'s SEK 19M for Jul to Sep 2026 (about $0.67M a month), shows the model reading about 2.5 times low there. So every figure carries a range and an estimate label, and the check is published.',
+    url:'https://pulse.shipfox.me/methodology#revenue-checks',
+  },
+  {
+    k:'199',
+    title:'What game passes cost',
+    body:'Every pass of 1,714 games averaging 1,000+ players, read daily: 89% sell passes, the median costs 199 Robux (about 53c to the creator), and 99, 199 and 299 are the most used prices. Games in the Top Earning list charge more, a median of 250. Roblox hides sales, so this is pricing, not revenue.',
+    url:'https://pulse.shipfox.me/passes',
+  },
+];
+
+export const experience = [
+  {
+    company:'Liberty Communications of Puerto Rico',
+    role:'Fiber Documentation Specialist, Reporting & Business Analysis',
+    date:'APR 2026 TO PRESENT',
+    location:'San Juan, PR',
+    bullets:[
+      'Own B2B fiber assignment for Puerto Rico and USVI: 500+ circuit assignments for enterprise, healthcare, government and carrier clients across 30+ hubs, with turnaround 65% faster.',
+      'Found about 25% of completions missing from the Director\'s weekly aging report and raised its correlation with the live system from 0.14 to 0.86.',
+      'Built a SharePoint-connected Power Query report (958 cleared orders over 53 weeks) the team refreshes without me.',
+      'Run a daily AI agent that drafts the morning queue summary and work packages for human approval, phase 1 of a 3-phase automation roadmap I defined.',
+      'Rebuilt the field capacity model for 20 technicians across 6 regions: demand at about 2x plan, 4 unmodelled work streams and a headcount gap.',
+      'Consolidated 4,300+ legacy spreadsheets into a 450,000+ record splice database.',
+    ],
+  },
+  {
+    company:'Liberty Communications of Puerto Rico',
+    role:'Data Analyst, then Business Analyst, Proactive Network Maintenance (contract via AppleOne)',
+    date:'APR 2025 TO APR 2026',
+    location:'San Juan, PR',
+    bullets:[
+      'Make-vs-buy study of 7,757 field tasks: contractors cost about 20x more per node and took about 3x longer. Leadership moved to in-house crews at scale.',
+      'Measured repair impact across 1,143 nodes (quality 57.6 to 87.9), then found 62% of 811 nodes slipped afterwards.',
+      'ABC inventory analysis of 185 materials with safety stock and reorder points; 2025 node-hardening bill of materials used to set purchase quantities.',
+      'KPI reviews of 32,166 maintenance requests over 37 weeks; daily node health ranking for the VP of Technical Operations.',
+      'Led daily operations meetings with supervisors, the Director and the VP in English and Spanish.',
+      'Beat targets by 40% across the full contract scope. All by hand, self-taught.',
+    ],
+  },
+  {
+    company:'Maxar Technologies (through Wovenware)',
+    role:'GIS Data Analyst, Geospatial Intelligence & Quality',
+    date:'MAR 2023 TO MAR 2025',
+    location:'San Juan, PR',
+    bullets:[
+      'Spatial analysis of satellite data across 1,000+ structures for U.S. Army, Navy and Texas projects.',
+      'As peer reviewer, cut rework 15% with new QA workflows. Trained incoming analysts and wrote user guides.',
+      'Self-taught Power BI; went from minimum wage to a merit promotion.',
+    ],
+  },
+  {
+    company:'Firebit Studios (Roblox studio)',
+    role:'Technical Operations Coordinator',
+    date:'DEC 2020 TO FEB 2023',
+    location:'Remote',
+    bullets:[
+      'Technical operations for a Roblox game studio: AI-assisted automation for asset pipelines and large content libraries, cutting production rework 20%.',
+      'Bilingual bridge between the dev team and operations.',
+    ],
+  },
+];
+
+export const badges = [
+  {icon:'📊',name:'Google Data Analytics Professional Certificate',issuer:'Google · July 2025',bg:'#d81a1d',color:'#f5efe0'},
+  {icon:'🌍',name:'Going Places with Spatial Analysis',issuer:'Esri · March 2025',bg:'#e9b04d',color:'#1a1410'},
+  {icon:'🗺️',name:'Getting Started with GIS',issuer:'Esri · July 2024',bg:'#1a1410',color:'#f5efe0'},
+];
+
+export const education = [
+  {icon:'🎮',name:'Video Game Design & Programming coursework',issuer:'Atlantic University · 3 years completed',bg:'#d81a1d',color:'#f5efe0'},
+  {icon:'💻',name:'Computer Engineering coursework',issuer:'Polytechnic University of Puerto Rico · 1 year completed',bg:'#1a1410',color:'#f5efe0'},
+];
+
+export const CONTACT = {
+  email: 'eduardo_trabajos007@outlook.com',
+  location: 'San Juan, PR',
+};
