@@ -17,6 +17,21 @@ export const flagships = [
     url: 'https://pulse.shipfox.me',
   },
   {
+    id: 'defend-rv',
+    tag: 'FIREBIT STUDIOS · 2026',
+    title: 'Defend RV From Zombies: a spike that didn\'t stick',
+    problem: 'Our zombie PvE shooter ran a sponsored ad campaign in August that took it from about 4,500 to 8,400 daily players. Did the campaign build an audience, and was traffic really the constraint?',
+    did: 'Exported 140 days of the game\'s own Creator Hub analytics through Roblox\'s Open Cloud Analytics API (players, new vs returning, D1 and D7 retention, payers, revenue, platform) and compared its curve with the 21 PvE shooters Pulse follows.',
+    result: 'The campaign rented players rather than building an audience: 93% of daily players were new, D1 retention was 2 to 3%, and at most 28 players paid in 140 days. It halved 7 days after its peak; none of the 21 PvE shooters in Pulse halved that fast (median 39+ days). The fix is the first session on touch screens (92% of players), not more ads.',
+    tools: ['Open Cloud API', 'TypeScript', 'Python', 'Pulse'],
+    compare: {
+      title: 'Share of peak, 7-day average, days from peak',
+      a: 'Defend RV (daily players)',
+      b: 'HELLHOLE, zombie PvE shooter in Pulse (concurrent players)',
+      points: [{ t: -14, rv: 0.338, hh: null }, { t: -13, rv: 0.384, hh: null }, { t: -12, rv: 0.414, hh: null }, { t: -11, rv: 0.45, hh: null }, { t: -10, rv: 0.488, hh: null }, { t: -9, rv: 0.53, hh: 0.431 }, { t: -8, rv: 0.554, hh: 0.533 }, { t: -7, rv: 0.575, hh: 0.587 }, { t: -6, rv: 0.66, hh: 0.697 }, { t: -5, rv: 0.723, hh: 0.818 }, { t: -4, rv: 0.777, hh: 0.931 }, { t: -3, rv: 0.821, hh: 0.917 }, { t: -2, rv: 0.879, hh: 0.964 }, { t: -1, rv: 0.937, hh: 0.979 }, { t: 0, rv: 1.0, hh: 1 }, { t: 1, rv: 0.974, hh: 0.953 }, { t: 2, rv: 0.9, hh: 0.845 }, { t: 3, rv: 0.817, hh: 0.725 }, { t: 4, rv: 0.739, hh: null }, { t: 5, rv: 0.643, hh: null }, { t: 6, rv: 0.548, hh: null }, { t: 7, rv: 0.451, hh: null }, { t: 8, rv: 0.362, hh: null }, { t: 9, rv: 0.336, hh: null }, { t: 10, rv: 0.323, hh: null }, { t: 11, rv: 0.316, hh: null }, { t: 12, rv: 0.32, hh: null }, { t: 13, rv: 0.326, hh: 0.295 }, { t: 14, rv: 0.325, hh: 0.371 }, { t: 15, rv: 0.322, hh: 0.393 }, { t: 16, rv: 0.32, hh: null }, { t: 17, rv: 0.315, hh: null }, { t: 18, rv: 0.306, hh: null }, { t: 19, rv: 0.301, hh: null }, { t: 20, rv: 0.304, hh: null }, { t: 21, rv: 0.306, hh: null }, { t: 22, rv: 0.31, hh: null }, { t: 23, rv: 0.302, hh: null }, { t: 24, rv: 0.304, hh: null }, { t: 25, rv: 0.304, hh: 0.46 }, { t: 26, rv: 0.272, hh: 0.414 }, { t: 27, rv: 0.219, hh: 0.495 }, { t: 28, rv: 0.169, hh: 0.54 }, { t: 29, rv: 0.127, hh: 0.53 }, { t: 30, rv: 0.094, hh: 0.504 }, { t: 31, rv: 0.056, hh: 0.477 }, { t: 32, rv: 0.022, hh: 0.47 }, { t: 33, rv: 0.011, hh: 0.466 }, { t: 34, rv: 0.011, hh: null }, { t: 35, rv: 0.01, hh: null }, { t: 36, rv: 0.009, hh: null }, { t: 37, rv: 0.009, hh: null }, { t: 38, rv: 0.009, hh: null }, { t: 39, rv: 0.009, hh: null }, { t: 40, rv: 0.008, hh: null }, { t: 41, rv: 0.008, hh: null }, { t: 42, rv: 0.008, hh: null }, { t: 43, rv: 0.008, hh: 0.608 }, { t: 44, rv: 0.008, hh: 0.527 }, { t: 45, rv: 0.008, hh: 0.478 }, { t: 46, rv: 0.008, hh: 0.45 }, { t: 47, rv: 0.008, hh: null }, { t: 48, rv: 0.008, hh: null }, { t: 49, rv: 0.008, hh: 0.532 }, { t: 50, rv: 0.007, hh: 0.502 }, { t: 51, rv: 0.008, hh: 0.501 }],
+    },
+  },
+  {
     id: 'make-vs-buy',
     tag: 'LIBERTY · 2025 · BY HAND',
     title: 'Make vs buy: field maintenance',

@@ -59,6 +59,29 @@ function Bars({ chart }) {
   );
 }
 
+// Two curves scaled to their own peak, so daily players and concurrent players compare by shape.
+function Compare({ c }) {
+  return (
+    <>
+      <div className='vlabel'>{c.title}</div>
+      <ResponsiveContainer width='100%' height={210}>
+        <LineChart data={c.points} margin={{ top: 6, right: 8, left: -18, bottom: 0 }}>
+          <CartesianGrid strokeDasharray='3 3' stroke='#1a141033' />
+          <XAxis dataKey='t' type='number' domain={['dataMin', 'dataMax']} ticks={[-14, 0, 14, 28, 42]} tick={tick} axisLine={{ stroke: INK }} />
+          <YAxis tick={tick} axisLine={{ stroke: INK }} domain={[0, 1]} ticks={[0, 0.5, 1]} tickFormatter={(v) => `${v * 100}%`} />
+          <ReferenceLine x={0} stroke={INK} strokeDasharray='4 3' />
+          <Line dataKey='hh' name={c.b} stroke={GOLD} strokeWidth={3} dot={false} connectNulls isAnimationActive={false} />
+          <Line dataKey='rv' name={c.a} stroke={RED} strokeWidth={3} dot={false} isAnimationActive={false} />
+        </LineChart>
+      </ResponsiveContainer>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '.78rem', fontWeight: 700, color: INK }}>
+        <span><span style={{ display: 'inline-block', width: 14, height: 4, background: RED, marginRight: 6, verticalAlign: 'middle' }} />{c.a}</span>
+        <span><span style={{ display: 'inline-block', width: 14, height: 4, background: GOLD, marginRight: 6, verticalAlign: 'middle' }} />{c.b}</span>
+      </div>
+    </>
+  );
+}
+
 export function Flagships() {
   return (
     <div className='fs'>
@@ -75,7 +98,7 @@ export function Flagships() {
             </dl>
           </div>
           <div className='fsc-v'>
-            {f.chart ? <Bars chart={f.chart} /> : (
+            {f.chart ? <Bars chart={f.chart} /> : f.compare ? <Compare c={f.compare} /> : (
               <>
                 <div className='tiles'>
                   {f.tiles.map(([k, v]) => <div key={v} className='tile'><b>{k}</b><span>{v}</span></div>)}
