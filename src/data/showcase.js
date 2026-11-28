@@ -7,7 +7,7 @@ export const HEADLINES = [
   { k: '93%', t: 'of players in our ad spike were brand new', b: 'D1 retention was 2 to 3%, so the fix was the first session, not more ads.', to: 'defend-rv' },
   { k: '20x', t: 'labour cost per node for contractors', b: 'and 3x slower than in-house crews. Leadership moved field work in-house.', to: 'make-vs-buy' },
   { k: '25%', t: 'of completions missing from the Director\'s report', b: 'Fixed: correlation with the live system went from 0.14 to 0.86.', to: 'aging' },
-  { k: '7x', t: 'King Legacy\'s players after Update 11', b: 'Spotted in live Roblox market data from Pulse, my own analytics site.', to: 'king-legacy' },
+  { k: 'p = 0.73', t: 'in our thumbnail A/B test: no real winner', b: 'Roblox crowned a winner on 22 plays vs 13. A real 20% lift needs about 46,000 impressions per thumbnail.', to: 'thumb-test' },
 ];
 
 export const PROOF = 'Built Pulse: 8,500+ Roblox games tracked since May 2026, 7.3 million readings, free API.';
@@ -38,6 +38,16 @@ export const flagships = [
       b: 'HELLHOLE, zombie PvE shooter in Pulse (concurrent players)',
       points: [{ t: -14, rv: 0.338, hh: null }, { t: -13, rv: 0.384, hh: null }, { t: -12, rv: 0.414, hh: null }, { t: -11, rv: 0.45, hh: null }, { t: -10, rv: 0.488, hh: null }, { t: -9, rv: 0.53, hh: 0.431 }, { t: -8, rv: 0.554, hh: 0.533 }, { t: -7, rv: 0.575, hh: 0.587 }, { t: -6, rv: 0.66, hh: 0.697 }, { t: -5, rv: 0.723, hh: 0.818 }, { t: -4, rv: 0.777, hh: 0.931 }, { t: -3, rv: 0.821, hh: 0.917 }, { t: -2, rv: 0.879, hh: 0.964 }, { t: -1, rv: 0.937, hh: 0.979 }, { t: 0, rv: 1.0, hh: 1 }, { t: 1, rv: 0.974, hh: 0.953 }, { t: 2, rv: 0.9, hh: 0.845 }, { t: 3, rv: 0.817, hh: 0.725 }, { t: 4, rv: 0.739, hh: null }, { t: 5, rv: 0.643, hh: null }, { t: 6, rv: 0.548, hh: null }, { t: 7, rv: 0.451, hh: null }, { t: 8, rv: 0.362, hh: null }, { t: 9, rv: 0.336, hh: null }, { t: 10, rv: 0.323, hh: null }, { t: 11, rv: 0.316, hh: null }, { t: 12, rv: 0.32, hh: null }, { t: 13, rv: 0.326, hh: 0.295 }, { t: 14, rv: 0.325, hh: 0.371 }, { t: 15, rv: 0.322, hh: 0.393 }, { t: 16, rv: 0.32, hh: null }, { t: 17, rv: 0.315, hh: null }, { t: 18, rv: 0.306, hh: null }, { t: 19, rv: 0.301, hh: null }, { t: 20, rv: 0.304, hh: null }, { t: 21, rv: 0.306, hh: null }, { t: 22, rv: 0.31, hh: null }, { t: 23, rv: 0.302, hh: null }, { t: 24, rv: 0.304, hh: null }, { t: 25, rv: 0.304, hh: 0.46 }, { t: 26, rv: 0.272, hh: 0.414 }, { t: 27, rv: 0.219, hh: 0.495 }, { t: 28, rv: 0.169, hh: 0.54 }, { t: 29, rv: 0.127, hh: 0.53 }, { t: 30, rv: 0.094, hh: 0.504 }, { t: 31, rv: 0.056, hh: 0.477 }, { t: 32, rv: 0.022, hh: 0.47 }, { t: 33, rv: 0.011, hh: 0.466 }, { t: 34, rv: 0.011, hh: null }, { t: 35, rv: 0.01, hh: null }, { t: 36, rv: 0.009, hh: null }, { t: 37, rv: 0.009, hh: null }, { t: 38, rv: 0.009, hh: null }, { t: 39, rv: 0.009, hh: null }, { t: 40, rv: 0.008, hh: null }, { t: 41, rv: 0.008, hh: null }, { t: 42, rv: 0.008, hh: null }, { t: 43, rv: 0.008, hh: 0.608 }, { t: 44, rv: 0.008, hh: 0.527 }, { t: 45, rv: 0.008, hh: 0.478 }, { t: 46, rv: 0.008, hh: 0.45 }, { t: 47, rv: 0.008, hh: null }, { t: 48, rv: 0.008, hh: null }, { t: 49, rv: 0.008, hh: 0.532 }, { t: 50, rv: 0.007, hh: 0.502 }, { t: 51, rv: 0.008, hh: 0.501 }],
     },
+  },
+  {
+    id: 'thumb-test',
+    tag: 'FIREBIT STUDIOS · A/B TEST',
+    title: 'Five thumbnails, no real winner',
+    problem: 'Roblox tested 5 thumbnails for Defend RV From Zombies, showing each to a random set of players, then sent about 80% of traffic to one "winner". Was it really better?',
+    did: 'Pulled per-thumbnail impressions and qualified plays from Roblox\'s Analytics API, isolated the round where traffic was split evenly (13 Nov 2026, about 2,070 impressions each), and ran a chi-square test with a power check.',
+    result: 'No significant difference (p = 0.73). The "winner" led on 22 qualified plays against 13, which is noise: this round could only have detected a change of about 95%. A realistic 20% lift needs about 46,000 impressions per thumbnail, so the next test runs longer with fewer variants.',
+    tools: ['Open Cloud API', 'Python (SciPy)', 'Chi-square', 'Power analysis'],
+    chart: { title: 'Qualified play-through rate, even round (13 Nov)', unit: '%', bars: [['Thumb 1', 1.02], ['Thumb 2', 0.9], ['Thumb 3', 0.86], ['Thumb 4', 0.77], ['Thumb 5', 0.64]] },
   },
   {
     id: 'make-vs-buy',

@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import socials from '../constants/socials';
-import { HOW, skills, experience, badges, education, CONTACT } from '../data/profile';
+import { HOW, skills, experience, badges, education, CONTACT, TARGET_ROLES, TESTIMONIALS } from '../data/profile';
 import { flagships } from '../data/showcase';
 
 // The same facts as the home page without the game theme, for non-gaming roles.
@@ -24,8 +24,20 @@ body{background:#fbfaf7;color:#1c1c1c;font-family:Inter,system-ui,-apple-system,
 .w .job-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
 .w ul{margin:8px 0 0;padding-left:1.2rem;}
 .w li{margin-top:4px;}
+.w .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px;}
+.w .nums div{border:1px solid #ddd;border-radius:10px;padding:12px 14px;background:#fff;}
+.w .nums b{display:block;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em;}
+.w .nums span{font-size:.85rem;color:#555;}
 .w .back{display:inline-block;margin-bottom:24px;font-size:.9rem;}
 `;
+
+// Key results a corporate recruiter can scan; each one is backed by a case study or role below.
+const NUMBERS = [
+  ['+40%', 'over target across my Liberty contract'],
+  ['20x', 'contractor labour cost found in my make-vs-buy study'],
+  ['450k+', 'fiber records in a database I consolidated'],
+  ['1,000+', 'structures analysed for U.S. defense projects'],
+];
 
 export default function Work() {
   return (
@@ -38,7 +50,12 @@ export default function Work() {
       <main className='w'>
         <Link className='back' href='/'>← Gaming portfolio and Roblox Pulse</Link>
         <h1>Eduardo Bonilla Santos</h1>
-        <p className='lead'>Bilingual business and data analyst who turns messy operational data into decisions leadership acts on. Co-founder of Firebit Studios, a Roblox studio, since 2020.</p>
+        <p className='lead'>Bilingual business and data analyst who turns messy operational data into decisions leadership acts on. Now at Liberty Puerto Rico, part of Nasdaq-listed Liberty Latin America; before that, satellite data for U.S. Army and Navy projects at Maxar. Co-founder of Firebit Studios, a Roblox studio, since 2020.</p>
+        <div className='nums'>
+          {NUMBERS.map(([k, v]) => (
+            <div key={v}><b>{k}</b><span>{v}</span></div>
+          ))}
+        </div>
         <div className='links'>
           <span>San Juan, PR · open to remote, willing to travel</span>
           <a href={`mailto:${CONTACT.email}`} style={{ background: '#a01215', color: '#fff', padding: '4px 12px', borderRadius: 6, textDecoration: 'none', fontWeight: 700 }}>Contact me</a>
@@ -46,6 +63,15 @@ export default function Work() {
           <a href={socials.linkedin} target='_blank' rel='noopener noreferrer'>LinkedIn</a>
           <a href='https://github.com/shippyfoxy' target='_blank' rel='noopener noreferrer'>GitHub</a>
         </div>
+
+        <p className='muted' style={{ marginTop: 18 }}><strong>Looking for:</strong> {TARGET_ROLES.join(', ')}. Remote, or willing to travel.</p>
+
+        {TESTIMONIALS.map((t) => (
+          <figure key={t.who} style={{ margin: '24px 0 0', borderLeft: '4px solid #a01215', padding: '4px 0 4px 16px' }}>
+            <blockquote style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6 }}>&ldquo;{t.quote}&rdquo;</blockquote>
+            <figcaption className='muted' style={{ marginTop: 8 }}>{t.who}, {t.org}</figcaption>
+          </figure>
+        ))}
 
         <h2>How I work</h2>
         <div className='how'>

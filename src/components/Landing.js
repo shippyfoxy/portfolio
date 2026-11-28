@@ -6,7 +6,7 @@ import {
 import Head from 'next/head';
 import Link from 'next/link';
 import socials from '../constants/socials';
-import { HERO, STATS, ROLES, HOW, skills, projects, findings, experience, badges, education, CONTACT } from '../data/profile';
+import { HERO, STATS, ROLES, HOW, TARGET_ROLES, TESTIMONIALS, skills, projects, findings, experience, badges, education, CONTACT } from '../data/profile';
 import { Flagships, DataLab, SqlShowcase, SHOWCASE_CSS } from './Showcase';
 import { PROOF, HEADLINES } from '../data/showcase';
 
@@ -292,10 +292,21 @@ const READ_CSS = `
 .sc p{font-size:1.06rem;}
 .sg{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px;}
 .hl,.rg{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.looking{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;}
+.looking-k{font-family:'Bangers',sans-serif;letter-spacing:.12em;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:1rem;}
+.looking-r{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:9999px;padding:4px 12px;font-weight:800;font-size:.95rem;}
+.looking-n{color:var(--cream);font-weight:700;font-size:.95rem;}
+.tq-list{display:grid;gap:24px;margin-bottom:56px;}
+.tq{margin:0;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 0 #000;border-radius:20px;padding:30px 32px;}
+.tq blockquote{margin:0;font-size:1.3rem;line-height:1.55;font-weight:600;color:#2b231c;}
+.tq figcaption{margin-top:16px;font-size:1.05rem;color:var(--primary-dark);}
+.tq figcaption b{color:var(--ink);}
+.tq-c{margin-top:10px;font-size:.98rem;color:#4a4036;line-height:1.55;}
+@media(max-width:640px){.tq{padding:22px;}.tq blockquote{font-size:1.1rem;}}
 @media(max-width:1180px){.hl,.rg{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.hl,.rg{grid-template-columns:1fr;}}
 .hlc{padding:26px;}
-.hlk{font-size:3.8rem;}
+.hlk{font-size:clamp(2.6rem,3.3vw,3.8rem);white-space:nowrap;}
 .hlt{font-size:1.2rem;}
 .hlb{font-size:1.04rem;}
 .pc-cta{font-size:1.2rem;}
@@ -455,6 +466,11 @@ export default function Landing() {
             </h1>
             <p className='hsub'>{HERO.sub}</p>
             <p className='hproof'>{PROOF}</p>
+            <div className='looking' aria-label='Roles I am looking for'>
+              <span className='looking-k'>LOOKING FOR</span>
+              {TARGET_ROLES.map(r => <span key={r} className='looking-r'>{r}</span>)}
+              <span className='looking-n'>Remote, or willing to travel</span>
+            </div>
             <div className='hctas'>
               <a className='btn' style={{background:'#FFD600',color:'#000',fontSize:'1rem'}} href={`mailto:${CONTACT.email}`}>✉ CONTACT ME</a>
               <a className='btn btn-ink' style={{fontSize:'1rem'}} href='https://pulse.shipfox.me' target='_blank' rel='noopener noreferrer'>VIEW PULSE ↗</a>
@@ -508,6 +524,19 @@ export default function Landing() {
                 <span className='hlb'>{h.b}</span>
                 <span className='pc-cta'>SEE THE DATA →</span>
               </button>
+            ))}
+          </div>
+
+          <div className='sh'>
+            <h2>WHAT PEOPLE <span className='accent'>SAY</span></h2>
+          </div>
+          <div className='tq-list'>
+            {TESTIMONIALS.map(t => (
+              <figure key={t.who} className='tq'>
+                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption><b>{t.who}</b>, {t.org}</figcaption>
+                {t.context && <p className='tq-c'>{t.context}</p>}
+              </figure>
             ))}
           </div>
 

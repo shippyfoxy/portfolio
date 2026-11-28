@@ -46,7 +46,7 @@ function Bars({ chart }) {
   return (
     <>
       <div className='vlabel'>{chart.title}</div>
-      <ResponsiveContainer width='100%' height={170}>
+      <ResponsiveContainer width='100%' height={Math.max(170, chart.bars.length * 42)}>
         <BarChart data={chart.bars.map(([name, v]) => ({ name, v }))} layout='vertical' margin={{ top: 4, right: 48, left: 0, bottom: 0 }}>
           <XAxis type='number' hide domain={[0, 'dataMax']} />
           <YAxis type='category' dataKey='name' tick={tick} width={78} axisLine={{ stroke: INK }} tickLine={false} />

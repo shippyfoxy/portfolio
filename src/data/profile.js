@@ -26,7 +26,7 @@ export const ROLES = [
     icon: '🎮',
     org: 'Firebit Studios',
     role: 'Co-founder, Game Analytics & Operations · since 2020',
-    body: 'I run analytics for our 7 live Roblox games: each game\'s own data through Roblox\'s Open Cloud API, retention triage, ad campaign reviews, and the studio\'s first A/B test, designed on Roblox Experiments.',
+    body: 'I run analytics for our 7 live Roblox games: each game\'s own data through Roblox\'s Open Cloud API, retention triage, ad campaign reviews, and A/B tests: a thumbnail test that found no real winner, and the next one designed on Roblox Experiments.',
     link: { label: 'SEE THE CASE STUDY', tab: 0, anchor: 'flagships' },
   },
   {
@@ -40,7 +40,7 @@ export const ROLES = [
     icon: '📊',
     org: 'Liberty Puerto Rico',
     role: 'Reporting & Business Analysis · part of Liberty Latin America (Nasdaq: LILA, 20+ countries)',
-    body: 'Reporting, cost models and automation for Puerto Rico\'s telecom network, which took over AT&T\'s Puerto Rico operations in 2020: the make-vs-buy study that moved field work in-house, and the aging report that found 25% of completions missing.',
+    body: 'Reporting, cost models, automation and fiber network data in ArcGIS for Puerto Rico\'s telecom network, which took over AT&T\'s Puerto Rico operations in 2020. I also set up the databases that store our fiber data. Highlights: the make-vs-buy study that moved field work in-house, and the aging report that found 25% of completions missing.',
     link: { label: 'SEE THE EXPERIENCE', tab: 1 },
   },
   {
@@ -49,6 +49,19 @@ export const ROLES = [
     role: 'GIS Data Analyst · 2023 to 2025',
     body: 'Satellite data analysis across 1,000+ structures for U.S. Army, Navy and Texas projects under strict accuracy rules. As peer reviewer, cut rework 15% with new QA workflows.',
     link: { label: 'SEE THE EXPERIENCE', tab: 1 },
+  },
+];
+
+// The roles I'm applying for, shown at the top so recruiters can match me to an opening.
+export const TARGET_ROLES = ['Game Data Analyst', 'Product Analyst (games)', 'Business / BI Analyst'];
+
+// Quotes are published word for word, and only with the speaker's approval.
+export const TESTIMONIALS = [
+  {
+    quote: 'One of the best examples of what the new generation can do for legacy companies such as this telecommunications one, one of the few people who believe in data driven decisions, reporting and execution and played a pivotal role on the success of the PNM (proactive network maintenance) project that restructured all Puerto Rico.',
+    who: 'Director of Technical Operations',
+    org: 'Liberty Puerto Rico',
+    context: 'PNM was Liberty\'s first proactive network maintenance program, built from the ground up. Liberty has since launched a network guarantee for its customers.',
   },
 ];
 
@@ -61,7 +74,7 @@ export const HOW = [
 export const skills = [
   { icon:'🎮', title:'Player Analytics', body:'Cohort retention, segmentation, launch benchmarks, update impact and lifecycle stages, built on live Roblox data in Pulse.' },
   { icon:'📈', title:'Analysis', body:'Before/after impact analysis, correlation and R², forecasting, KPI design, queue math (Little\'s law), data validation and reconciliation.' },
-  { icon:'📊', title:'Data & BI', body:'SQL (PostgreSQL), Python (pandas), Power BI, Power Query (M), advanced Excel, Microsoft Fabric, SAP, Oracle, SharePoint.' },
+  { icon:'📊', title:'Data & BI', body:'SQL (PostgreSQL), database setup, Python (pandas), Power BI, Power Query (M), advanced Excel, Microsoft Fabric, SAP, Oracle, SharePoint, ArcGIS and QGIS.' },
   { icon:'🤖', title:'AI & Automation', body:'Claude and Claude Code, Copilot, AI agents with human review, Power Automate, Microsoft Forms. Every output validated.' },
   { icon:'🌐', title:'Web', body:'JavaScript, React, Next.js, Recharts, Vercel, Neon Postgres, GitHub Actions.' },
   { icon:'🌎', title:'Bilingual Edge', body:'Native English and Spanish. Works across field, analytical and executive audiences, and leads meetings in both languages.' },
@@ -154,7 +167,7 @@ export const experience = [
       'Built a SharePoint-connected Power Query report (958 cleared orders over 53 weeks) the team refreshes without me.',
       'Run a daily AI agent that drafts the morning queue summary and work packages for human approval, phase 1 of a 3-phase automation roadmap I defined.',
       'Rebuilt the field capacity model for 20 technicians across 6 regions: demand at about 2x plan, 4 unmodelled work streams and a headcount gap.',
-      'Consolidated 4,300+ legacy spreadsheets into a 450,000+ record splice database.',
+      'Map and maintain fiber network data in ArcGIS and set up the databases that store it, including a 450,000+ record splice database consolidated from 4,300+ legacy spreadsheets.',
     ],
   },
   {
@@ -166,6 +179,7 @@ export const experience = [
       'Co-founded the studio and have run its analytics and operations since 2020, across 7 live Roblox games and an 18,000+ member community, alongside my full-time roles. Superuser in the studio\'s Roblox group, the top rank under the owner.',
       'AI-assisted automation for asset pipelines and large content libraries, cutting production rework 20%. Bilingual bridge between the dev team and operations.',
       'Built a script on Roblox\'s Open Cloud Analytics API that exports each game\'s own data: players, new vs returning, D1 and D7 retention, payers, revenue and platform.',
+      'Analysed a randomised thumbnail A/B test (5 variants, 10,362 impressions in the even round): no significant difference (p = 0.73). Showed the auto-picked winner rested on noise and sized the next test at about 46,000 impressions per variant.',
       'Showed a sponsored ad campaign rented players rather than building an audience: 93% new players, 2 to 3% D1 retention and at most 28 payers in 140 days, benchmarked against 21 PvE shooters in Pulse.',
     ],
   },
