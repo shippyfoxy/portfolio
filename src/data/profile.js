@@ -59,8 +59,8 @@ export const TARGET_ROLES = ['Game Data Analyst', 'Product Analyst (games)', 'Bu
 export const TESTIMONIALS = [
   {
     quote: 'One of the best examples of what the new generation can do for legacy companies such as this telecommunications one, one of the few people who believe in data driven decisions, reporting and execution and played a pivotal role on the success of the PNM (proactive network maintenance) project that restructured all Puerto Rico.',
-    who: 'Director of Technical Operations',
-    org: 'Liberty Puerto Rico',
+    who: 'Robindranath Maharaj',
+    org: 'Director of Technical Operations, Liberty Puerto Rico',
     context: 'PNM was Liberty\'s first proactive network maintenance program, built from the ground up. Liberty has since launched a network guarantee for its customers.',
   },
 ];
