@@ -6,7 +6,7 @@ const Card = () => {
   const handleShareClick = () => {
     navigator.share({
       url: window.location.href,
-      title: 'Eduardo Bonilla Santos · Senior Data Analyst',
+      title: 'Eduardo Bonilla Santos · Game Data Analyst',
     });
   };
 
@@ -27,7 +27,7 @@ const Card = () => {
               <div className='heading'>
                 <h4>Eduardo Bonilla Santos</h4>
                 <h6 className='font-weight-300'>
-                  <i>Senior Data Analyst</i>
+                  <i>Game Data Analyst</i>
                 </h6>
                 <h6 className='font-weight-300'>
                   <i>Gaming Intelligence &amp; Analytics Engineering</i>
