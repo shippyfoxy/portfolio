@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { linkCompanies } from '../components/Companies';
+import { linkCompanies, COMPANY_CSS } from '../components/Companies';
 import socials from '../constants/socials';
 import { HOW, skills, experience, badges, education, CONTACT, TARGET_ROLES, TESTIMONIALS } from '../data/profile';
 import { flagships } from '../data/showcase';
@@ -47,7 +47,7 @@ export default function Work() {
         <title>Eduardo Bonilla Santos · Business and Data Analyst</title>
         <meta name='description' content='Bilingual business and data analyst in San Juan, Puerto Rico. Case studies, experience and skills.' />
       </Head>
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: CSS + COMPANY_CSS }} />
       <main className='w'>
         <Link className='back' href='/'>← Gaming portfolio and Roblox Pulse</Link>
         <h1>Eduardo Bonilla Santos</h1>

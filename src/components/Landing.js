@@ -543,7 +543,7 @@ export default function Landing() {
 
           <div className='sh'>
             <h2>WHAT I <span className='accent'>DO</span></h2>
-            <p>Three roles, one thread: finding what the data says and making it useful.</p>
+            <p>Four roles, one thread: finding what the data says and making it useful.</p>
           </div>
           <div className='rg'>
             {ROLES.map(r => (

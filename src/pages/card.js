@@ -33,8 +33,8 @@ const Card = () => {
                   <i>Gaming Intelligence &amp; Analytics Engineering</i>
                 </h6>
                 <h6 className='font-weight-300'>
-                  <a href='mailto:eduardo_trabajos007@outlook.com'>
-                    eduardo_trabajos007@outlook.com
+                  <a href='mailto:shipfox@firebit.dev'>
+                    shipfox@firebit.dev
                   </a>
                 </h6>
                 <h6 className='font-weight-300'>San Juan, PR</h6>

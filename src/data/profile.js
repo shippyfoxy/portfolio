@@ -227,6 +227,6 @@ export const education = [
 ];
 
 export const CONTACT = {
-  email: 'eduardo_trabajos007@outlook.com',
+  email: 'shipfox@firebit.dev',
   location: 'San Juan, PR',
 };
