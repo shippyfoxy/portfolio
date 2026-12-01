@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Head from 'next/head';
 
 import socials from '../constants/socials';
 
@@ -20,6 +21,7 @@ const Card = () => {
 
   return (
     <main className='card align-center-wrap'>
+      <Head><title>Eduardo Bonilla Santos · Game Data Analyst</title></Head>
       <div className='grid p-1'>
         <div className='card-container col-10 offset-1 col-phone-12 offset-phone-0 col-tablet-8 offset-tablet-2'>
           <div className='grid'>
