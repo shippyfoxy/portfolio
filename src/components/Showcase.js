@@ -137,7 +137,7 @@ export function DataLab() {
             <Line type='monotone' dataKey='players' stroke={INK} strokeWidth={2.5} dot={false} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
-        <a href='https://pulse.shipfox.me/games/1451439645' target='_blank' rel='noopener noreferrer'>SEE IT IN PULSE ↗</a>
+        <a href='https://pulse.shipfox.me/games/1451439645#updates' target='_blank' rel='noopener noreferrer'>SEE IT IN PULSE ↗</a>
       </div>
 
       <div className='chart-card'>
@@ -154,7 +154,7 @@ export function DataLab() {
             </Bar>
           </BarChart>
         </ResponsiveContainer>
-        <a href='https://pulse.shipfox.me/' target='_blank' rel='noopener noreferrer'>SEE IT IN PULSE ↗</a>
+        <a href='https://pulse.shipfox.me/#rhythm' target='_blank' rel='noopener noreferrer'>SEE IT IN PULSE ↗</a>
       </div>
 
       <div className='chart-card'>
@@ -170,7 +170,7 @@ export function DataLab() {
             </Bar>
           </BarChart>
         </ResponsiveContainer>
-        <a href='https://pulse.shipfox.me/passes' target='_blank' rel='noopener noreferrer'>SEE IT IN PULSE ↗</a>
+        <a href='https://pulse.shipfox.me/passes#by-subgenre' target='_blank' rel='noopener noreferrer'>SEE IT IN PULSE ↗</a>
       </div>
     </div>
   );

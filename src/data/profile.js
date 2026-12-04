@@ -27,7 +27,7 @@ export const ROLES = [
     org: 'Firebit Studios',
     role: 'Co-founder, Game Analytics & Operations · since 2020',
     body: 'I run analytics for our 7 live Roblox games: each game\'s own data through Roblox\'s Open Cloud API, retention triage, ad campaign reviews, and A/B tests: a thumbnail test that found no real winner, and the next one designed on Roblox Experiments.',
-    link: { label: 'SEE THE CASE STUDY', tab: 0, anchor: 'flagships' },
+    link: { label: 'SEE THE CASE STUDY', tab: 0, anchor: 'defend-rv' },
   },
   {
     icon: '📈',
@@ -144,7 +144,7 @@ export const findings = [
     k:'7x',
     title:'An update that multiplied a game',
     body:'King Legacy averaged about 5,500 players through October. Update 11 Part 1 and a Halloween event landed on 6 Nov: daily new visits went from 443k to 2.8M in two days, and the 7-day average peaked at 40,066. Three weeks on it still held 88% of that peak, so the update carried it, not a one-day spike.',
-    url:'https://pulse.shipfox.me/games/1451439645',
+    url:'https://pulse.shipfox.me/games/1451439645#updates',
   },
   {
     k:'2.5x',
