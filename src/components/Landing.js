@@ -475,7 +475,7 @@ export default function Landing() {
             <div className='hctas'>
               <a className='btn' style={{background:'#FFD600',color:'#000',fontSize:'1rem'}} href={`mailto:${CONTACT.email}`}>✉ CONTACT ME</a>
               <a className='btn btn-ink' style={{fontSize:'1rem'}} href='https://pulse.shipfox.me' target='_blank' rel='noopener noreferrer'>VIEW PULSE ↗</a>
-              <button className='btn btn-cream' style={{fontSize:'1rem',WebkitFontSmoothing:'antialiased',MozOsxFontSmoothing:'grayscale'}} onClick={()=>setTab(2)}>VIEW PROJECTS →</button>
+              <button className='btn btn-cream' style={{fontSize:'1rem',WebkitFontSmoothing:'antialiased',MozOsxFontSmoothing:'grayscale'}} onClick={()=>go(2)}>VIEW PROJECTS →</button>
             </div>
           </div>
 
