@@ -16,7 +16,7 @@ export const STATS = [
   { k: '6 yrs',  v: 'Working with Roblox studios, since 2020' },
   { k: '7',      v: 'Live games at Firebit, which I co-founded' },
   { k: '18k+',   v: 'Members in the Firebit community' },
-  { k: '8.5k+',  v: 'Roblox games tracked by my Pulse' },
+  { k: '10k+',   v: 'Roblox games tracked by my Pulse' },
   { k: '+40%',   v: 'Over target at Liberty (Nasdaq: LILA)' },
 ];
 
@@ -33,7 +33,7 @@ export const ROLES = [
     icon: '📈',
     org: 'Roblox Pulse',
     role: 'Built and run solo · tracking since May 2026',
-    body: 'Live analytics for the whole Roblox market: 8,500+ games read every 30 minutes, 7.3 million player-count readings so far. Developers use it to check a launch against thousands of others, time updates, price game passes and estimate revenue, with a free API.',
+    body: 'Live analytics for the whole Roblox market: 8,500+ games read every 30 minutes, 8.5 million+ player-count readings so far. Developers use it to check a launch against thousands of others, time updates, price game passes and estimate revenue, with a free API.',
     link: { label: 'OPEN PULSE ↗', href: 'https://pulse.shipfox.me' },
   },
   {
